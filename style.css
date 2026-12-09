@@ -1,0 +1,69 @@
+/*
+VOICE: calm, plain-spoken money explainer for ordinary Malaysian savers — friendly, never salesy
+IDEA: a private-bank passbook — quiet, trustworthy, with gold only where the money is
+PICTURE: each page leads with the working thing — the link list, the 75/15/10 EPF split, the live tax-saving calculator
+COLOUR and TYPE: pale sage paper, forest-green ink and solid blocks, cream-gold on the green, deep amber for the one key number; Noto Sans SC + Libre Franklin figures
+LAYOUT: one phone-width column (people arrive from Instagram), full-width bands, big figures, one WhatsApp action per page
+*/
+:root{color-scheme:light dark;
+  --bg:light-dark(#eaf1ec,#0e1813);--paper:light-dark(#fbfdfb,#15241c);--ink:light-dark(#12241c,#e8f1eb);
+  --muted:light-dark(#4d5f56,#a3b7ab);--line:light-dark(#c9dcd0,#2a4034);
+  --teal:light-dark(#1f6e54,#5fcb9e);--teal-bg:light-dark(#d6eadf,#133024);
+  --claret:light-dark(#a15c00,#f2c14e);--on-claret:light-dark(#fff,#0e1813);
+  --solid:light-dark(#163d2e,#1f4a39);--on-solid:light-dark(#f6e7b8,#f6e7b8);
+  --neutral:light-dark(#7d8f85,#56685e);--wa:light-dark(#128c4a,#2fd27a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Libre Franklin","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:640px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(28px,5vw,56px) 0}
+.band+.band{border-top:1px solid var(--line)}
+h1{font-size:clamp(32px,8vw,46px);line-height:1.12;font-weight:900;margin:.2em 0 .35em;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:24px;line-height:1.25;font-weight:800;margin:0 0 .6em;text-wrap:balance}
+p{margin:0 0 1em}
+.lede{font-size:19px;color:var(--muted);margin:0}
+.tag{display:inline-block;font-size:14px;font-weight:700;color:var(--teal);background:var(--teal-bg);padding:4px 12px;border-radius:6px;letter-spacing:.02em}
+.key{color:var(--claret);white-space:nowrap}
+.num{font-family:"Libre Franklin",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;font-size:15px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800}
+.mark{width:36px;height:36px;border-radius:50%;background:var(--solid);color:var(--on-solid);display:grid;place-items:center;font-weight:900;font-size:17px;flex:none;object-fit:cover;border:2px solid var(--claret)}
+.back{text-decoration:none;color:var(--muted);padding:10px 0}
+.back:hover{color:var(--ink)}
+
+/* buttons */
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:14px 22px;border-radius:10px;font-weight:800;font-size:18px;text-decoration:none;border:0;cursor:pointer;width:100%}
+.btn svg{width:22px;height:22px;flex:none}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-wa:hover{filter:brightness(1.08)}
+.btn-ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+
+/* cards & lists */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px}
+.note{background:var(--teal-bg);border-radius:10px;padding:16px 18px;font-size:16px;border-left:4px solid var(--teal)}
+.steps{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;gap:14px}
+.steps li{counter-increment:s;position:relative;padding:16px 18px 16px 62px;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--solid);color:var(--on-solid);display:grid;place-items:center;font-weight:800;font-size:16px}
+.steps b{display:block;font-size:18px}
+.checks{padding:0;margin:0;list-style:none;display:grid;gap:12px}
+.checks li{padding-left:30px;position:relative}
+.checks li::before{content:"";position:absolute;left:4px;top:.55em;width:12px;height:12px;border-radius:2px;transform:rotate(45deg);background:var(--claret)}
+
+/* CTA band */
+.cta{text-align:center}
+.cta h2{margin-bottom:.3em}
+.cta p{color:var(--muted)}
+.cta .btn{max-width:420px;margin:18px auto 0}
+
+/* footer */
+footer{padding:28px 0 48px;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+footer p{margin:0 0 .8em}
+footer .src{display:flex;flex-wrap:wrap;gap:8px 18px}
+footer .src a{color:var(--teal)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
