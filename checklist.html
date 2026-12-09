@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<title>薪水 5 公式 Checklist · Invest with Meng</title>
+<meta name="claude:search" content="A Chinese-language salary checklist page: visitors type their monthly salary and five money targets (passive income goal ×200, emergency fund ×3, essential spending cap ×0.5, monthly investing ×0.2, income reserve ×60) update live, each with tick boxes that are remembered, a one-glance summary table, an intro card for the author and a WhatsApp button. Pale sage page with forest-green blocks and amber key numbers in one phone-width column, like a fill-in worksheet.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="输入你的月薪，马上算出 5 个该知道的数字：被动收入目标、紧急备用金、开销上限、每月投资、收入储备金。">
+<meta property="og:title" content="薪水 5 公式 Checklist">
+<meta property="og:description" content="输入你的月薪，马上算出 5 个该知道的数字，再打勾看看自己做到哪一步。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;700;800;900&family=Noto+Sans+SC:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+/* 月薪输入 */
+.salary{margin-top:24px;background:var(--solid);color:var(--on-solid);border-radius:18px;padding:20px 22px}
+.salary label{display:block;font-weight:800;font-size:17px;margin-bottom:10px}
+.salary .in{display:flex;align-items:center;gap:10px;background:var(--paper);color:var(--ink);border-radius:12px;padding:6px 16px}
+.salary .in span{font-weight:900;font-size:22px;color:var(--teal)}
+.salary input{flex:1;border:0;background:transparent;color:var(--ink);font:900 clamp(26px,7vw,34px)/1.3 "Libre Franklin",system-ui,sans-serif;padding:6px 0;width:100%;font-variant-numeric:tabular-nums}
+.salary input:focus{outline:none}
+.salary .in:focus-within{outline:3px solid var(--on-solid);outline-offset:3px}
+.salary small{display:block;margin-top:10px;font-size:14px;opacity:.8}
+.progress{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:15px;color:var(--muted)}
+.progress .track{flex:1;height:10px;border-radius:6px;background:var(--line);overflow:hidden}
+.progress .fill{height:100%;width:0;background:var(--teal);border-radius:6px;transition:width .25s}
+.progress b{color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* 5 个公式 */
+.formulas{display:grid;gap:16px;counter-reset:f}
+.f{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px}
+.f header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.f .n{width:40px;height:40px;border-radius:50%;background:var(--solid);color:var(--on-solid);display:grid;place-items:center;font-weight:900;font-size:19px;flex:none}
+.f h3{margin:0;font-size:21px;line-height:1.3;font-weight:900}
+.f .fx{display:inline-block;font-weight:900;font-size:17px;color:var(--teal);background:var(--teal-bg);padding:4px 14px;border-radius:8px;margin-bottom:10px}
+.f p{margin:0 0 14px;font-size:16px}
+.f .amt{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;background:var(--bg);border-radius:12px;padding:12px 16px;margin-bottom:6px}
+.f .amt span{color:var(--muted);font-size:15px}
+.f .amt b{font-size:clamp(24px,6.5vw,30px);font-weight:900;color:var(--claret);font-variant-numeric:tabular-nums;font-family:"Libre Franklin",system-ui,sans-serif}
+.f .sub{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted);padding:2px 16px}
+.f .sub b{color:var(--ink);font-variant-numeric:tabular-nums}
+.f .note{font-size:14px;margin:8px 0 0;padding:10px 14px}
+.ticks{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.ticks label{display:flex;align-items:flex-start;gap:12px;cursor:pointer;padding:10px 12px;border-radius:10px;border:1px solid var(--line);font-weight:700;font-size:16px;line-height:1.45}
+.ticks input{appearance:none;flex:none;width:24px;height:24px;margin:0;border:2.5px solid var(--teal);border-radius:6px;background:var(--paper);display:grid;place-items:center;cursor:pointer}
+.ticks input::after{content:"";width:12px;height:7px;border:solid var(--on-solid);border-width:0 0 3px 3px;transform:rotate(-45deg) translate(1px,-1px);opacity:0}
+.ticks input:checked{background:var(--teal);border-color:var(--teal)}
+.ticks input:checked::after{opacity:1}
+.ticks label:has(input:checked){background:var(--teal-bg);border-color:var(--teal-bg)}
+
+/* 一页看完 */
+.sum{width:100%;border-collapse:collapse;font-size:16px;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.sum th,.sum td{padding:12px 10px;text-align:left;border-bottom:1px solid var(--line)}
+.sum th{font-size:13px;color:var(--muted);font-weight:700;background:var(--bg)}
+.sum tr:last-child td{border-bottom:0}
+.sum td:last-child,.sum th:last-child{text-align:right}
+.sum td:last-child{font-weight:900;color:var(--claret);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sum td:nth-child(2){white-space:nowrap;color:var(--teal);font-weight:800}
+.sum td:first-child{white-space:nowrap;font-weight:700}
+.sum small{display:block;color:var(--muted);font-weight:400;font-size:13px}
+
+/* 认识我 */
+.me{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;margin-bottom:22px}
+.me img{width:112px;height:136px;object-fit:cover;object-position:50% 25%;border-radius:16px;border:2px solid var(--line)}
+.me h2{font-size:clamp(28px,7vw,36px);margin:0 0 6px;font-family:"Libre Franklin",system-ui,sans-serif}
+.me .role{color:var(--teal);font-weight:800;margin:0 0 4px;line-height:1.45}
+.me .yrs{font-weight:800;margin:0 0 4px}
+.me .say{color:var(--claret);font-weight:800;margin:0}
+.help{display:grid;gap:12px;margin:18px 0 6px}
+@media(min-width:560px){.help{grid-template-columns:1fr 1fr}}
+.help div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.help b{display:block;font-size:17px;color:var(--solid)}
+.help span{font-size:15px;color:var(--muted)}
+.cta-box{background:var(--solid);color:var(--on-solid);border-radius:18px;padding:24px 22px;margin-top:18px}
+.cta-box h2{margin:0 0 4px}
+.cta-box p{margin:0 0 4px;opacity:.85}
+.cta-box .btn{margin-top:16px}
+.cta-box .alt{display:block;text-align:center;margin-top:12px;font-size:15px;opacity:.85}
+
+/* 手机上固定在底部的 WhatsApp 按钮 */
+.float{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:10;display:flex;align-items:center;gap:8px;background:var(--wa);color:#fff;text-decoration:none;font-weight:800;font-size:16px;padding:12px 18px 12px 14px;border-radius:999px;box-shadow:0 6px 20px rgb(0 0 0 / .22);transition:opacity .2s,transform .2s}
+.float svg{width:24px;height:24px}
+.float.hide{opacity:0;transform:translateY(12px);pointer-events:none}
+@media print{.float,.salary small,.cta-box .btn,.top{display:none}.f{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <nav class="top">
+    <a class="back" href="index.html">← 所有资料</a>
+    <a class="brand" href="index.html"><img class="mark" src="avatar.jpg" alt="">Invest with Meng</a>
+  </nav>
+
+  <header class="band" style="padding-top:8px">
+    <span class="tag">薪水 5 公式 · Checklist</span>
+    <h1>用你的薪水，<br>算出 <span class="key">5 个数字</span></h1>
+    <p class="lede">每个公式都用「月薪」来算。先输入你的月薪，数字会自动算好，再打勾检查自己做到了没有。</p>
+
+    <div class="salary">
+      <label for="salary">我的月薪</label>
+      <div class="in"><span>RM</span><input id="salary" type="text" inputmode="numeric" autocomplete="off" value="5,000" aria-describedby="salary-hint"></div>
+      <small id="salary-hint">还没输入的话，先用月薪 RM5,000 当例子。你填的数字只存在你自己的手机里。</small>
+    </div>
+    <div class="progress"><div class="track"><div class="fill" id="fill"></div></div><span>完成 <b id="done">0</b> / <b id="total">8</b></span></div>
+  </header>
+
+  <section class="band">
+    <div class="formulas">
+
+      <article class="f">
+        <header><span class="n">1</span><h3>被动收入目标</h3></header>
+        <span class="fx">= 月收入 × 200</span>
+        <p>存到这个数目，假设每年有 6% 的回报，平均下来每个月拿回的，就等于你现在一个月的收入。</p>
+        <div class="amt"><span>你的目标</span><b data-out="200">RM1,000,000</b></div>
+        <div class="sub"><span>每年 6% 回报</span><b data-out="12">RM60,000</b></div>
+        <div class="sub"><span>平均每个月</span><b data-out="1">RM5,000</b></div>
+        <p class="note">6% 只是假设，实际回报每年都会上下波动，不是固定收入。</p>
+        <ul class="ticks">
+          <li><label><input type="checkbox" data-k="1a">我知道自己的长期目标是多少</label></li>
+        </ul>
+      </article>
+
+      <article class="f">
+        <header><span class="n">2</span><h3>紧急备用金</h3></header>
+        <span class="fx">= 月薪 × 3</span>
+        <p>现在就应该准备好的钱。不是拿去投资，也不是吃喝玩乐，而是存在银行、不去动它，除非真的有紧急事件。</p>
+        <div class="amt"><span>你需要准备</span><b data-out="3">RM15,000</b></div>
+        <ul class="ticks">
+          <li><label><input type="checkbox" data-k="2a">已经存够，或正在存</label></li>
+          <li><label><input type="checkbox" data-k="2b">放在随时拿得到的户口</label></li>
+        </ul>
+      </article>
+
+      <article class="f">
+        <header><span class="n">3</span><h3>每月必要开销上限</h3></header>
+        <span class="fx">= 月薪 × 0.5</span>
+        <p>每个月一定要付的钱，建议不要超过这个数目。包括车贷、房贷、保险和交通等。</p>
+        <div class="amt"><span>每个月最多</span><b data-out="0.5">RM2,500</b></div>
+        <ul class="ticks">
+          <li><label><input type="checkbox" data-k="3a">列出每个月的必要开销</label></li>
+          <li><label><input type="checkbox" data-k="3b">加起来没有超过上限</label></li>
+        </ul>
+      </article>
+
+      <article class="f">
+        <header><span class="n">4</span><h3>每月投资</h3></header>
+        <span class="fx">= 月薪 × 0.2</span>
+        <p>建议每个月拿去投资的数额。发薪水后先拨出来，再安排其他开销。</p>
+        <div class="amt"><span>每个月投资</span><b data-out="0.2">RM1,000</b></div>
+        <ul class="ticks">
+          <li><label><input type="checkbox" data-k="4a">设定每个月固定投资的数额</label></li>
+        </ul>
+      </article>
+
+      <article class="f">
+        <header><span class="n">5</span><h3>收入储备金</h3></header>
+        <span class="fx">= 月薪 × 12 × 5</span>
+        <p>万一倒下、不能继续工作时需要用到的钱，大约是 5 年的收入。</p>
+        <div class="amt"><span>你需要准备</span><b data-out="60">RM300,000</b></div>
+        <ul class="ticks">
+          <li><label><input type="checkbox" data-k="5a">检查现有的储蓄和保障，加起来够不够</label></li>
+        </ul>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="band">
+    <h2>一页看完</h2>
+    <table class="sum">
+      <thead><tr><th>项目</th><th>公式</th><th>你的数字</th></tr></thead>
+      <tbody>
+        <tr><td>被动收入目标</td><td>× 200</td><td data-out="200">RM1,000,000</td></tr>
+        <tr><td>紧急备用金</td><td>× 3</td><td data-out="3">RM15,000</td></tr>
+        <tr><td>必要开销上限<small>每个月</small></td><td>× 0.5</td><td data-out="0.5">RM2,500</td></tr>
+        <tr><td>每月投资<small>每个月</small></td><td>× 0.2</td><td data-out="0.2">RM1,000</td></tr>
+        <tr><td>收入储备金</td><td>× 12 × 5</td><td data-out="60">RM300,000</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:15px;color:var(--muted);margin-top:14px">以上公式是参考方向，不是硬性规定。每个人的收入、家庭和目标都不同，可以按自己的情况调整。</p>
+  </section>
+
+  <section class="band" id="me">
+    <div class="me">
+      <div>
+        <h2>Teck Meng</h2>
+        <p class="role">Unit Trust Consultant 信托基金顾问</p>
+        <p class="yrs">7 年的金融经验</p>
+        <p class="say">EPF、投资、PRS 扣税，让理财简单一点。</p>
+      </div>
+      <img src="avatar.jpg" alt="Teck Meng">
+    </div>
+
+    <h2>算完 5 个数字，下一步呢？</h2>
+    <p>把你的月薪和想达成的目标告诉我，我们一起看看这 5 个数字要怎么安排、先从哪一个开始。</p>
+    <div class="help">
+      <div><b>帮你对一对 5 个数字</b><span>备用金、开销、投资，逐项看。</span></div>
+      <div><b>PRS 可以省多少税</b><span>按你的收入，算出大约能省多少。</span></div>
+      <div><b>EPF Account 3 怎么用</b><span>随时能提的钱，怎样安排更划算。</span></div>
+      <div><b>年底扣税检查</b><span>保险、Lifestyle、SSPN 等项目别漏掉。</span></div>
+    </div>
+
+    <div class="cta-box">
+      <h2>想一起算算看？</h2>
+      <p>WhatsApp 012-776 3898</p>
+      <a class="btn btn-wa" id="wa-main" data-wa="你好 Teck Meng，我看了薪水 5 公式 Checklist，想请你帮我对一对我的数字。">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.9 3 3 6.6 3 11.2c0 2.4 1.1 4.6 2.9 6.1L5 21l4.1-1.8c.9.2 1.9.4 2.9.4 5.1 0 9-3.6 9-8.2S17.1 3 12 3z"/></svg>
+        WhatsApp 我
+      </a>
+      <a class="alt" href="https://www.instagram.com/investwithmeng/" target="_blank" rel="noopener">或 IG 私信 @investwithmeng</a>
+    </div>
+  </section>
+</div>
+
+<a class="float hide" id="wa-float" data-wa="你好 Teck Meng，我看了薪水 5 公式 Checklist，想问一下。" aria-label="WhatsApp Teck Meng">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.9 3 3 6.6 3 11.2c0 2.4 1.1 4.6 2.9 6.1L5 21l4.1-1.8c.9.2 1.9.4 2.9.4 5.1 0 9-3.6 9-8.2S17.1 3 12 3z"/></svg>
+  WhatsApp
+</a>
+
+<footer>
+  <div class="wrap">
+    <p>钱的事，一起把它理清楚。本页内容仅供教育参考，不构成投资、税务或财务建议。</p>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+<script>
+{
+  const KEY = "iwm-salary-checklist";
+  const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+  const input = document.getElementById("salary");
+  const boxes = [...document.querySelectorAll(".ticks input")];
+  const fmt = (n) => "RM" + Math.round(n).toLocaleString("en-MY");
+  const num = () => Number(String(input.value).replace(/[^\d.]/g, "")) || 0;
+
+  const save = () => localStorage.setItem(KEY, JSON.stringify({
+    salary: input.value, ticks: boxes.filter((b) => b.checked).map((b) => b.dataset.k)
+  }));
+
+  const run = () => {
+    const s = num();
+    for (const el of document.querySelectorAll("[data-out]")) {
+      // ×12 是「每年 6% 回报」：月薪 × 200 × 6% = 月薪 × 12
+      el.textContent = s ? fmt(s * Number(el.dataset.out)) : "RM —";
+    }
+  };
+  const tally = () => {
+    const done = boxes.filter((b) => b.checked).length;
+    document.getElementById("done").textContent = done;
+    document.getElementById("total").textContent = boxes.length;
+    document.getElementById("fill").style.width = (done / boxes.length * 100) + "%";
+  };
+
+  if (saved.salary) input.value = saved.salary;
+  for (const b of boxes) b.checked = (saved.ticks || []).includes(b.dataset.k);
+
+  input.addEventListener("input", () => { run(); save(); });
+  input.addEventListener("blur", () => { const s = num(); if (s) input.value = s.toLocaleString("en-MY"); save(); });
+  input.addEventListener("focus", () => input.select());
+  for (const b of boxes) b.addEventListener("change", () => { tally(); save(); });
+  run(); tally();
+
+  // 浮动 WhatsApp 按钮：往下滑之后出现，看到页底的大按钮时收起
+  const fl = document.getElementById("wa-float");
+  const main = document.getElementById("wa-main");
+  let mainSeen = false;
+  new IntersectionObserver(([e]) => { mainSeen = e.isIntersecting; toggle(); }).observe(main);
+  const toggle = () => fl.classList.toggle("hide", window.scrollY < 300 || mainSeen);
+  addEventListener("scroll", toggle, { passive: true });
+}
+</script>
+</body>
+</html>
