@@ -14,10 +14,14 @@
 <link rel="stylesheet" href="style.css">
 <style>
 .hero{padding-top:8px}
-.who{display:flex;align-items:center;gap:16px;margin-bottom:18px}
-.who .mark{width:64px;height:64px;font-size:28px}
-.who b{display:block;font-size:20px}
-.who span{color:var(--muted);font-size:15px}
+.who{display:grid;grid-template-columns:clamp(84px,24vw,112px) minmax(0,1fr);gap:14px;align-items:center;margin-bottom:20px}
+.who .mark{width:100%;height:auto;aspect-ratio:1;border-radius:10px;font-size:28px}
+.who .name{margin:0 0 4px;line-height:1.3}
+.who .name b{font-size:20px}
+.who .name span{color:var(--muted);font-size:15px;white-space:nowrap}
+.who .role{font-size:16px;font-weight:800;color:var(--teal);margin:0 0 4px;line-height:1.35}
+.who .exp{font-size:19px;font-weight:800;margin:0;line-height:1.35}
+.say{font-size:clamp(17px,4.9vw,19px);font-weight:800;color:var(--claret);margin:0}
 .deadline{display:flex;gap:16px;align-items:center;text-decoration:none;background:var(--solid);color:var(--on-solid);border-radius:18px;padding:18px 20px;margin-top:22px}
 .deadline .d{font-size:44px;font-weight:900;line-height:1;flex:none;text-align:center;min-width:72px}
 .deadline .d small{display:block;font-size:13px;font-weight:700;opacity:.75;margin-top:4px}
@@ -42,10 +46,14 @@
   <header class="band hero">
     <div class="who">
       <img class="mark" src="avatar.jpg" alt="Teck Meng">
-      <div><b>Teck Meng · Invest with Meng</b><span>@investwithmeng</span></div>
+      <div>
+        <p class="name"><b>Teck Meng</b> <span>· @investwithmeng</span></p>
+        <p class="role">Unit Trust Consultant <span style="white-space:nowrap">信托基金顾问</span></p>
+        <p class="exp">7 年的金融经验</p>
+      </div>
     </div>
-    <h1>EPF、PRS、扣税，<br>讲得简单一点</h1>
-    <p class="lede">看完视频，在这里拿完整资料。挑你想看的主题。</p>
+    <p class="say"><span style="white-space:nowrap">EPF、投资、PRS 扣税，</span><wbr><span style="white-space:nowrap">让理财简单一点。</span></p>
+    <p class="lede" style="margin-top:14px">看完视频，在这里拿完整资料。挑你想看的主题。</p>
 
     <a class="deadline" href="prs.html">
       <div class="d num"><span data-days>—</span><small>天</small></div>
