@@ -60,38 +60,31 @@
 .sum td:first-child{white-space:nowrap;font-weight:700}
 .sum small{display:block;color:var(--muted);font-weight:400;font-size:13px}
 
-/* 认识我 */
-.me{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;margin-bottom:22px}
-.me img{width:112px;height:136px;object-fit:cover;object-position:50% 25%;border-radius:16px;border:2px solid var(--line)}
-.me h2{font-size:clamp(28px,7vw,36px);margin:0 0 6px;font-family:"Libre Franklin",system-ui,sans-serif}
-.me .role{color:var(--teal);font-weight:800;margin:0 0 4px;line-height:1.45}
-.me .yrs{font-weight:800;margin:0 0 4px}
-.me .say{color:var(--claret);font-weight:800;margin:0}
+/* 下一步 */
 .help{display:grid;gap:12px;margin:18px 0 6px}
 @media(min-width:560px){.help{grid-template-columns:1fr 1fr}}
 .help div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
 .help b{display:block;font-size:17px;color:var(--solid)}
 .help span{font-size:15px;color:var(--muted)}
-.cta-box{background:var(--solid);color:var(--on-solid);border-radius:18px;padding:24px 22px;margin-top:18px}
-.cta-box h2{margin:0 0 4px}
-.cta-box p{margin:0 0 4px;opacity:.85}
-.cta-box .btn{margin-top:16px}
-.cta-box .alt{display:block;text-align:center;margin-top:12px;font-size:15px;opacity:.85}
 
-/* 手机上固定在底部的 WhatsApp 按钮 */
-.float{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:10;display:flex;align-items:center;gap:8px;background:var(--wa);color:#fff;text-decoration:none;font-weight:800;font-size:16px;padding:12px 18px 12px 14px;border-radius:999px;box-shadow:0 6px 20px rgb(0 0 0 / .22);transition:opacity .2s,transform .2s}
-.float svg{width:24px;height:24px}
-.float.hide{opacity:0;transform:translateY(12px);pointer-events:none}
-@media print{.float,.salary small,.cta-box .btn,.top{display:none}.f{break-inside:avoid}}
+@media print{.site-head,.contact-band,.salary small{display:none}.f{break-inside:avoid}}
 </style>
 </head>
 <body>
 
-<div class="wrap">
-  <nav class="top">
-    <a class="back" href="index.html">← 所有资料</a>
-    <a class="brand" href="index.html"><img class="mark" src="avatar.jpg" alt="">Invest with Meng</a>
-  </nav>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="index.html"><img class="mark" src="avatar.jpg" alt=""><span><b>Invest with Meng</b><small>Teck Meng · 陪你聊理财</small></span></a>
+    <nav class="nav" aria-label="主要页面"><a href="index.html">首页</a></nav>
+    <a class="head-wa" data-wa="你好 Teck Meng，我看了薪水 5 公式 Checklist，想请你帮我对一对我的数字。" aria-label="WhatsApp Teck Meng">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.9 3 3 6.6 3 11.2c0 2.4 1.1 4.6 2.9 6.1L5 21l4.1-1.8c.9.2 1.9.4 2.9.4 5.1 0 9-3.6 9-8.2S17.1 3 12 3z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+</header>
+
+<main>
+<div class="wrap narrow">
 
   <header class="band" style="padding-top:8px">
     <span class="tag">薪水 5 公式 · Checklist</span>
@@ -183,15 +176,6 @@
   </section>
 
   <section class="band" id="me">
-    <div class="me">
-      <div>
-        <h2>Teck Meng</h2>
-        <p class="role">Unit Trust Consultant 信托基金顾问</p>
-        <p class="yrs">7 年的金融经验</p>
-        <p class="say">EPF、投资、PRS 扣税，让理财简单一点。</p>
-      </div>
-      <img src="avatar.jpg" alt="Teck Meng">
-    </div>
 
     <h2>算完 5 个数字，下一步呢？</h2>
     <p>把你的月薪和想达成的目标告诉我，我们一起看看这 5 个数字要怎么安排、先从哪一个开始。</p>
@@ -201,23 +185,23 @@
       <div><b>EPF Account 3 怎么用</b><span>随时能提的钱，怎样安排更划算。</span></div>
       <div><b>年底扣税检查</b><span>保险、Lifestyle、SSPN 等项目别漏掉。</span></div>
     </div>
-
-    <div class="cta-box">
-      <h2>想一起算算看？</h2>
-      <p>WhatsApp 012-776 3898</p>
-      <a class="btn btn-wa" id="wa-main" data-wa="你好 Teck Meng，我看了薪水 5 公式 Checklist，想请你帮我对一对我的数字。">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.9 3 3 6.6 3 11.2c0 2.4 1.1 4.6 2.9 6.1L5 21l4.1-1.8c.9.2 1.9.4 2.9.4 5.1 0 9-3.6 9-8.2S17.1 3 12 3z"/></svg>
-        WhatsApp 我
-      </a>
-      <a class="alt" href="https://www.instagram.com/investwithmeng/" target="_blank" rel="noopener">或 IG 私信 @investwithmeng</a>
-    </div>
   </section>
 </div>
 
-<a class="float hide" id="wa-float" data-wa="你好 Teck Meng，我看了薪水 5 公式 Checklist，想问一下。" aria-label="WhatsApp Teck Meng">
-  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.9 3 3 6.6 3 11.2c0 2.4 1.1 4.6 2.9 6.1L5 21l4.1-1.8c.9.2 1.9.4 2.9.4 5.1 0 9-3.6 9-8.2S17.1 3 12 3z"/></svg>
-  WhatsApp
-</a>
+<section class="band contact-band">
+  <div class="wrap">
+    <div class="contact">
+      <div class="c-top"><img src="avatar.jpg" alt="Teck Meng"><div><b>Teck Meng · Invest with Meng</b><span>Unit Trust Consultant 信托基金顾问</span></div></div>
+      <p class="say">算完 5 个数字，想一起看看要怎么安排、先从哪一个开始？</p>
+      <a class="btn btn-wa" data-wa="你好 Teck Meng，我看了薪水 5 公式 Checklist，想请你帮我对一对我的数字。">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.9 3 3 6.6 3 11.2c0 2.4 1.1 4.6 2.9 6.1L5 21l4.1-1.8c.9.2 1.9.4 2.9.4 5.1 0 9-3.6 9-8.2S17.1 3 12 3z"/></svg>
+        WhatsApp 联系 Teck Meng
+      </a>
+      <p class="c-num"><a href="tel:+60127763898">012-776 3898</a> · 点击后可自行发送讯息</p>
+    </div>
+  </div>
+</section>
+</main>
 
 <footer>
   <div class="wrap">
@@ -261,14 +245,6 @@
   input.addEventListener("focus", () => input.select());
   for (const b of boxes) b.addEventListener("change", () => { tally(); save(); });
   run(); tally();
-
-  // 浮动 WhatsApp 按钮：往下滑之后出现，看到页底的大按钮时收起
-  const fl = document.getElementById("wa-float");
-  const main = document.getElementById("wa-main");
-  let mainSeen = false;
-  new IntersectionObserver(([e]) => { mainSeen = e.isIntersecting; toggle(); }).observe(main);
-  const toggle = () => fl.classList.toggle("hide", window.scrollY < 300 || mainSeen);
-  addEventListener("scroll", toggle, { passive: true });
 }
 </script>
 </body>
