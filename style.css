@@ -6,12 +6,12 @@ COLOUR and TYPE: pale sage paper, forest-green ink and solid blocks, cream-gold 
 LAYOUT: a proper website width (1120px) with a sticky top bar that always carries the WhatsApp button; reading pages keep a 760px text column; every page ends with the same contact card
 */
 :root{color-scheme:light dark;
-  --bg:light-dark(#eaf1ec,#0e1813);--paper:light-dark(#fbfdfb,#15241c);--ink:light-dark(#12241c,#e8f1eb);
-  --muted:light-dark(#4d5f56,#a3b7ab);--line:light-dark(#c9dcd0,#2a4034);
-  --teal:light-dark(#1f6e54,#5fcb9e);--teal-bg:light-dark(#d6eadf,#133024);
-  --claret:light-dark(#a15c00,#f2c14e);--on-claret:light-dark(#fff,#0e1813);
-  --solid:light-dark(#163d2e,#1f4a39);--on-solid:light-dark(#f6e7b8,#f6e7b8);
-  --neutral:light-dark(#7d8f85,#56685e);--wa:light-dark(#128c4a,#2fd27a);
+  --bg:light-dark(#edf1f7,#0c1424);--paper:light-dark(#fbfcfe,#131d31);--ink:light-dark(#121c2e,#e8edf6);
+  --muted:light-dark(#4f5b6e,#a3afc2);--line:light-dark(#cfd8e6,#2a3953);
+  --teal:light-dark(#1d4e89,#82b2ec);--teal-bg:light-dark(#dde7f4,#172a4b);
+  --claret:light-dark(#946208,#f2c14e);--on-claret:light-dark(#fff,#0c1424);
+  --solid:light-dark(#13294b,#1b3563);--on-solid:light-dark(#f3dfa6,#f3dfa6);
+  --neutral:light-dark(#7c8798,#5b6780);--wa:light-dark(#128c4a,#2fd27a);
   --head-h:68px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -79,7 +79,7 @@ p{margin:0 0 1em}
 
 /* ── 每一页底部的联系卡 ── */
 .contact-band{background:var(--paper);border-top:1px solid var(--line)}
-.contact{max-width:640px;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 10px 30px rgb(22 61 46 / .08)}
+.contact{max-width:640px;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 10px 30px rgb(19 41 75 / .08)}
 .contact h2{text-align:center;margin-bottom:18px}
 .c-top{display:flex;align-items:center;gap:16px;margin-bottom:14px}
 .c-top img{width:72px;height:72px;border-radius:16px;object-fit:cover;flex:none}
