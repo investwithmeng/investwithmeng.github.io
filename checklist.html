@@ -11,10 +11,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;700;800;900&family=Noto+Sans+SC:wght@400;700;900&display=swap">
-<link rel="stylesheet" href="style.css?v=20261210c">
+<link rel="stylesheet" href="style.css?v=20261210d">
 <style>
 /* 月薪输入 */
-.salary{margin-top:24px;background:var(--solid);color:var(--on-solid);border-radius:18px;padding:20px 22px}
+.salary{margin-top:0;background:var(--solid);color:var(--on-solid);border-radius:18px;padding:20px 22px}
 .salary label{display:block;font-weight:800;font-size:17px;margin-bottom:10px}
 .salary .in{display:flex;align-items:center;gap:10px;background:var(--paper);color:var(--ink);border-radius:12px;padding:6px 16px}
 .salary .in span{font-weight:900;font-size:22px;color:var(--teal)}
@@ -28,7 +28,9 @@
 .progress b{color:var(--ink);font-variant-numeric:tabular-nums}
 
 /* 5 个公式 */
-.formulas{display:grid;gap:16px;counter-reset:f}
+.formulas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+@media(max-width:860px){.formulas{grid-template-columns:1fr}}
+.sumcell h2{margin:4px 0 14px}
 .f{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px}
 .f header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .f .n{width:40px;height:40px;border-radius:50%;background:var(--solid);color:var(--on-solid);display:grid;place-items:center;font-weight:900;font-size:19px;flex:none}
@@ -84,19 +86,23 @@
 </header>
 
 <main>
-<div class="wrap narrow">
+<div class="wrap">
 
-  <header class="band" style="padding-top:8px">
-    <span class="tag">薪水 5 公式 · Checklist</span>
-    <h1>用你的薪水，<br>算出 <span class="key">5 个数字</span></h1>
-    <p class="lede">每个公式都用「月薪」来算。先输入你的月薪，数字会自动算好，再打勾检查自己做到了没有。</p>
+  <header class="band page-hero">
+    <div>
+      <span class="tag">薪水 5 公式 · Checklist</span>
+      <h1>用你的薪水，<br>算出 <span class="key">5 个数字</span></h1>
+      <p class="lede">每个公式都用「月薪」来算。先输入你的月薪，数字会自动算好，再打勾检查自己做到了没有。</p>
+    </div>
 
+    <div>
     <div class="salary">
       <label for="salary">我的月薪</label>
       <div class="in"><span>RM</span><input id="salary" type="text" inputmode="numeric" autocomplete="off" value="5,000" aria-describedby="salary-hint"></div>
       <small id="salary-hint">还没输入的话，先用月薪 RM5,000 当例子。你填的数字只存在你自己的手机里。</small>
     </div>
     <div class="progress"><div class="track"><div class="fill" id="fill"></div></div><span>完成 <b id="done">0</b> / <b id="total">8</b></span></div>
+    </div>
   </header>
 
   <section class="band">
@@ -157,29 +163,31 @@
         </ul>
       </article>
 
+      <div class="sumcell">
+        <h2>一页看完</h2>
+        <table class="sum">
+          <thead><tr><th>项目</th><th>公式</th><th>你的数字</th></tr></thead>
+          <tbody>
+            <tr><td>被动收入目标</td><td>× 200</td><td data-out="200">RM1,000,000</td></tr>
+            <tr><td>紧急备用金</td><td>× 3</td><td data-out="3">RM15,000</td></tr>
+            <tr><td>必要开销上限<small>每个月</small></td><td>× 0.5</td><td data-out="0.5">RM2,500</td></tr>
+            <tr><td>每月投资<small>每个月</small></td><td>× 0.2</td><td data-out="0.2">RM1,000</td></tr>
+            <tr><td>收入储备金</td><td>× 12 × 5</td><td data-out="60">RM300,000</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:15px;color:var(--muted);margin-top:14px">以上公式是参考方向，不是硬性规定。每个人的收入、家庭和目标都不同，可以按自己的情况调整。</p>
+      </div>
+
     </div>
   </section>
 
-  <section class="band">
-    <h2>一页看完</h2>
-    <table class="sum">
-      <thead><tr><th>项目</th><th>公式</th><th>你的数字</th></tr></thead>
-      <tbody>
-        <tr><td>被动收入目标</td><td>× 200</td><td data-out="200">RM1,000,000</td></tr>
-        <tr><td>紧急备用金</td><td>× 3</td><td data-out="3">RM15,000</td></tr>
-        <tr><td>必要开销上限<small>每个月</small></td><td>× 0.5</td><td data-out="0.5">RM2,500</td></tr>
-        <tr><td>每月投资<small>每个月</small></td><td>× 0.2</td><td data-out="0.2">RM1,000</td></tr>
-        <tr><td>收入储备金</td><td>× 12 × 5</td><td data-out="60">RM300,000</td></tr>
-      </tbody>
-    </table>
-    <p style="font-size:15px;color:var(--muted);margin-top:14px">以上公式是参考方向，不是硬性规定。每个人的收入、家庭和目标都不同，可以按自己的情况调整。</p>
-  </section>
 
-  <section class="band" id="me">
-
-    <h2>算完 5 个数字，下一步呢？</h2>
-    <p>把你的月薪和想达成的目标告诉我，我们一起看看这 5 个数字要怎么安排、先从哪一个开始。</p>
-    <div class="help">
+  <section class="band cols" id="me">
+    <div>
+      <h2>算完 5 个数字，下一步呢？</h2>
+      <p>把你的月薪和想达成的目标告诉我，我们一起看看这 5 个数字要怎么安排、先从哪一个开始。</p>
+    </div>
+    <div class="help" style="margin:0">
       <div><b>帮你对一对 5 个数字</b><span>备用金、开销、投资，逐项看。</span></div>
       <div><b>PRS 可以省多少税</b><span>按你的收入，算出大约能省多少。</span></div>
       <div><b>EPF Account 3 怎么用</b><span>随时能提的钱，怎样安排更划算。</span></div>
@@ -209,7 +217,7 @@
   </div>
 </footer>
 
-<script src="site.js?v=20261210c"></script>
+<script src="site.js?v=20261210d"></script>
 <script>
 {
   const KEY = "iwm-salary-checklist";

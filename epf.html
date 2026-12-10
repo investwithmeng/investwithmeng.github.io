@@ -11,9 +11,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;700;800;900&family=Noto+Sans+SC:wght@400;700;900&display=swap">
-<link rel="stylesheet" href="style.css?v=20261210c">
+<link rel="stylesheet" href="style.css?v=20261210d">
 <style>
-.split{margin-top:26px;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px}
+.split{margin-top:0;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px}
 .split h3{margin:0 0 4px;font-size:16px;color:var(--muted);font-weight:700}
 .split .big{font-size:clamp(26px,7vw,34px);font-weight:900;line-height:1.2;margin:0 0 18px}
 .bar{display:flex;height:64px;border-radius:12px;overflow:hidden;gap:3px}
@@ -49,13 +49,16 @@
 </header>
 
 <main>
-<div class="wrap narrow">
+<div class="wrap">
 
-  <header class="band" style="padding-top:8px">
-    <span class="tag">EPF Akaun 3</span>
-    <h1>EPF Acc 3 的钱，<br>这样花更爽</h1>
-    <p class="lede">随时能提的钱，转进 PRS，同一笔钱还能多拿最高 <b class="key">RM3,000</b> 的扣税额。</p>
+  <header class="band page-hero">
+    <div>
+      <span class="tag">EPF Akaun 3</span>
+      <h1>EPF Acc 3 的钱，<br>这样花更爽</h1>
+      <p class="lede">随时能提的钱，转进 PRS，同一笔钱还能多拿最高 <b class="key">RM3,000</b> 的扣税额。</p>
+    </div>
 
+    <div>
     <div class="split">
       <h3>你每个月的公积金供款</h3>
       <p class="big">分成 3 个户口</p>
@@ -66,10 +69,12 @@
         <div class="hl"><i style="background:var(--claret)"></i><b>Akaun Fleksibel</b><em>10%</em><span>55 岁以下随时可以提，每次最少 RM50，不用任何理由</span></div>
       </div>
     </div>
-    <p style="font-size:14px;color:var(--muted);margin-top:10px">2024 年 5 月 11 日起，新的供款按这个比例分配。</p>
+    <p style="font-size:14px;color:var(--muted);margin:10px 0 0">2024 年 5 月 11 日起，新的供款按这个比例分配。</p>
+    </div>
   </header>
 
-  <section class="band">
+  <section class="band cols">
+    <div>
     <h2>为什么转进 PRS？</h2>
     <div class="flow">
       <div>Akaun 3<small>随时可提</small></div><span>→</span>
@@ -81,9 +86,9 @@
       <li><b>多一个扣税额。</b>PRS 每年最高 RM3,000 的扣税，和 EPF、人寿保险的扣税是分开算的。</li>
       <li><b>基金自己选。</b>按年龄和风险承受度，挑适合自己的 PRS 基金。</li>
     </ul>
-  </section>
+    </div>
 
-  <section class="band">
+    <div>
     <h2>4 个步骤</h2>
     <ol class="steps">
       <li><b>查看余额</b>打开 KWSP i-Akaun App，看 Akaun Fleksibel 里有多少钱。</li>
@@ -92,11 +97,12 @@
       <li><b>报税时申报</b>保留 PRS 的供款记录，在 e-Filing 填写 PRS 扣税那一栏。</li>
     </ol>
     <p class="note" style="margin-top:16px">想算今年的扣税额，记得在 <b>12 月 31 日前</b>投入。<a href="prs.html">算算你能省多少税 →</a></p>
+    </div>
   </section>
 
   <section class="band">
     <h2>先想清楚这几点</h2>
-    <ul class="checks">
+    <ul class="checks two">
       <li>钱留在 EPF 每年有股息；转进 PRS 后，回报看基金表现，<b>可能涨也可能跌</b>。</li>
       <li>PRS 的钱是给退休用的，<b>55 岁前提取一般要被扣 8% 的税</b>。</li>
       <li>扣税只对<b>需要缴税的人</b>有用。收入本来不用缴税的话，这招帮助不大。</li>
@@ -127,6 +133,6 @@
   </div>
 </footer>
 
-<script src="site.js?v=20261210c"></script>
+<script src="site.js?v=20261210d"></script>
 </body>
 </html>

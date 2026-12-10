@@ -11,9 +11,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;700;800;900&family=Noto+Sans+SC:wght@400;700;900&display=swap">
-<link rel="stylesheet" href="style.css?v=20261210c">
+<link rel="stylesheet" href="style.css?v=20261210d">
 <style>
-.calc{margin-top:26px;background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.calc{margin-top:0;background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden}
 .res{background:var(--solid);color:var(--on-solid);padding:22px}
 .res small{display:block;font-size:15px;opacity:.8}
 .res output{display:block;font-size:clamp(48px,15vw,72px);font-weight:900;line-height:1.05;margin:4px 0 6px;font-variant-numeric:tabular-nums}
@@ -61,12 +61,18 @@ td.k{font-weight:900;color:var(--claret)}
 </header>
 
 <main>
-<div class="wrap narrow">
+<div class="wrap">
 
-  <header class="band" style="padding-top:8px">
-    <span class="tag">PRS 扣税</span>
-    <h1>PRS 一年最高扣 RM3,000，很多人都没用到</h1>
-    <p class="lede">输入你的年收入，马上看你大约能省多少税。</p>
+  <header class="band page-hero">
+    <div>
+      <span class="tag">PRS 扣税</span>
+      <h1>PRS 一年最高扣 RM3,000，很多人都没用到</h1>
+      <p class="lede">输入你的年收入，马上看你大约能省多少税。</p>
+      <div class="clock" style="margin-top:24px">
+        <div class="d num"><span data-days>—</span><small>天</small></div>
+        <p><b>今年的扣税额，今年用</b><br>要算进 <span data-year>2026</span> 年的扣税，PRS 供款要在 12 月 31 日前完成。</p>
+      </div>
+    </div>
 
     <div class="calc" id="calc">
       <div class="res" aria-live="polite">
@@ -95,14 +101,8 @@ td.k{font-weight:900;color:var(--claret)}
     </div>
   </header>
 
-  <section class="band">
-    <div class="clock">
-      <div class="d num"><span data-days>—</span><small>天</small></div>
-      <p><b>今年的扣税额，今年用</b><br>要算进 <span data-year>2026</span> 年的扣税，PRS 供款要在 12 月 31 日前完成。</p>
-    </div>
-  </section>
-
-  <section class="band">
+  <section class="band cols">
+    <div>
     <h2>PRS 是什么？</h2>
     <p>PRS（Private Retirement Scheme，私人退休计划）是自愿参加的长期退休储蓄，由证券委员会（SC）批准的基金公司管理。和 EPF 一样是为退休准备的，但基金可以自己选。</p>
     <div class="pair">
@@ -110,9 +110,9 @@ td.k{font-weight:900;color:var(--claret)}
       <div class="card"><b class="num key">+ RM3,000</b><span>PRS 扣税，另外再算</span></div>
     </div>
     <p>两个扣税额是<b>分开的</b>，就算 EPF 和保险的扣税已经用满，PRS 这 RM3,000 还可以再扣。这个扣税额已延长到 <b>YA2030</b>。</p>
-  </section>
+    </div>
 
-  <section class="band">
+    <div>
     <h2>投满 RM3,000，大约省多少？</h2>
     <table>
       <thead><tr><th>应纳税收入</th><th class="n">最高税率</th><th class="n">大约省</th></tr></thead>
@@ -124,11 +124,12 @@ td.k{font-weight:900;color:var(--claret)}
       </tbody>
     </table>
     <p class="fine" style="margin-top:10px">收入越高，省得越多。省下的是税，投入的 RM3,000 还是你的退休钱。</p>
+    </div>
   </section>
 
   <section class="band">
     <h2>投资前要注意</h2>
-    <ul class="checks">
+    <ul class="checks two">
       <li>PRS 是退休储蓄，<b>55 岁前提取一般要被扣 8% 的税</b>。</li>
       <li>PRS 是基金投资，<b>回报不保证</b>，价格会上下波动。</li>
       <li>不同基金的销售费、管理费不一样，投资前看清楚<b>产品披露文件（PDS）</b>。</li>
@@ -160,6 +161,6 @@ td.k{font-weight:900;color:var(--claret)}
   </div>
 </footer>
 
-<script src="site.js?v=20261210c"></script>
+<script src="site.js?v=20261210d"></script>
 </body>
 </html>
