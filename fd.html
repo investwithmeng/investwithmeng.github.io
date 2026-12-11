@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<title>12月 FD Promo 利率排行 · Invest with Meng</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="马来西亚 12 月 15 家银行 FD promotion 利率一张图看完。到期前检查 3 样东西，别让 promotion 过了自动变回约 2%。">
+<meta property="og:title" content="12月 FD Promo 利率排行：15 家银行一张图看完">
+<meta property="og:description" content="promotion 过了，银行自动续期，利率会变回约 2%。到期前先检查这 3 样。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;700;800;900&family=Noto+Sans+SC:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="style.css?v=20261211b">
+<style>
+.calc{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.res{background:var(--solid);color:var(--on-solid);padding:22px}
+.res small{display:block;font-size:15px;opacity:.8}
+.res output{display:block;font-size:clamp(46px,14vw,68px);font-weight:900;line-height:1.05;margin:4px 0 8px;font-variant-numeric:tabular-nums}
+.res p{margin:0;font-size:15px;opacity:.9;line-height:1.6}
+.inputs{padding:20px 22px 22px;display:grid;gap:14px}
+.inputs .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-weight:800;font-size:16px;margin-bottom:6px}
+.field{display:flex;align-items:center;border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:0 14px}
+.field:focus-within{border-color:var(--teal)}
+.field span{font-weight:800;color:var(--muted)}
+.field input{flex:1;border:0;background:transparent;font:inherit;font-size:20px;font-weight:800;padding:12px 8px;color:var(--ink);font-variant-numeric:tabular-nums;width:100%;min-width:0}
+.field input:focus{outline:none}
+.fine{font-size:13px;color:var(--muted);margin:0}
+.clock{display:flex;gap:16px;align-items:center;background:var(--claret);color:var(--on-claret);border-radius:18px;padding:18px 20px}
+.clock .d{font-size:44px;font-weight:900;line-height:1;min-width:72px;text-align:center}
+.clock .d small{display:block;font-size:13px;font-weight:700;opacity:.8;margin-top:4px}
+.clock p{margin:0;font-size:16px;line-height:1.5}
+.chart{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.chart figure{margin:0}
+.chart img{width:100%;height:auto;display:block;border-radius:18px;border:1px solid var(--line);box-shadow:0 12px 30px rgb(19 41 75 / .10)}
+.chart figcaption{font-size:14px;color:var(--muted);margin-top:10px}
+.dl{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-weight:800;color:var(--teal)}
+.top3{display:grid;gap:12px;margin:6px 0 22px}
+.top3 .card{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px}
+.top3 b{font-size:20px}
+.top3 span{display:block;color:var(--muted);font-size:14px}
+.top3 em{font-style:normal;font-size:30px;font-weight:900;color:var(--claret);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:4px 16px}
+summary{cursor:pointer;font-weight:800;padding:12px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:700}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.k{font-weight:900;color:var(--claret)}
+.steps3{display:grid;gap:14px;counter-reset:s}
+@media(min-width:861px){.steps3{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:860px){.chart{grid-template-columns:1fr}}
+.steps3 .card{padding:22px}
+.steps3 .card::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--solid);color:var(--on-solid);font-weight:900;font-size:20px;margin-bottom:12px}
+.steps3 h3{margin:0 0 6px;font-size:20px}
+.steps3 p{margin:0;color:var(--muted);font-size:16px;line-height:1.6}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="index.html"><img class="mark" src="avatar.jpg" alt=""><span><b>Invest with Meng</b><small>Teck Meng · 陪你聊理财</small></span></a>
+    <nav class="nav" aria-label="主要页面"><a href="index.html">首页</a></nav>
+    <a class="head-wa" data-wa="你好 Teck Meng，我看了 12月 FD promotion 利率表，想了解更多。" aria-label="WhatsApp Teck Meng">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.9 3 3 6.6 3 11.2c0 2.4 1.1 4.6 2.9 6.1L5 21l4.1-1.8c.9.2 1.9.4 2.9.4 5.1 0 9-3.6 9-8.2S17.1 3 12 3z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <header class="band page-hero">
+    <div>
+      <span class="tag">FD Promotion · 12月</span>
+      <h1>你的 FD 拿几%？到期前先检查这 <span class="key">3 样</span></h1>
+      <p class="lede">promotion 过了，银行会自动续期，利率就变回普通的约 2%。什么都没做，利息就少了一半。</p>
+      <div class="clock" style="margin-top:24px">
+        <div class="d num"><span data-days>—</span><small>天</small></div>
+        <p><b>大部分 promo 31 Dec 截止</b><br>12 月到期的 FD，要快点看。</p>
+      </div>
+    </div>
+
+    <div class="calc" id="fdcalc">
+      <div class="res" aria-live="polite">
+        <small>到期没处理，一年大约少拿</small>
+        <output id="lost">RM200</output>
+        <p id="detail">Promotion 一年拿 RM400，普通利率只拿 RM200。</p>
+      </div>
+      <div class="inputs">
+        <div>
+          <label for="amt">你放的 FD</label>
+          <div class="field"><span>RM</span><input id="amt" type="text" inputmode="numeric" value="10,000" autocomplete="off"></div>
+        </div>
+        <div class="two">
+          <div><label for="pr">Promotion 利率</label><div class="field"><input id="pr" type="text" inputmode="decimal" value="4.00" autocomplete="off"><span>%</span></div></div>
+          <div><label for="nr">普通利率</label><div class="field"><input id="nr" type="text" inputmode="decimal" value="2.00" autocomplete="off"><span>%</span></div></div>
+        </div>
+        <p class="fine">按一年、单利估算。实际利息以银行计算为准。</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="band chart" id="rates">
+    <figure>
+      <img src="fd-promo-dec.png" width="1080" height="3323" alt="12月 FD Promo 利率排行：马来西亚 15 家银行定期存款 promotion 利率、期限、最低存款和条件，资料截至 2026年12月11日">
+      <figcaption>资料截至 2026年12月11日 · 利率以银行官方公布为准</figcaption>
+      <a class="dl" href="fd-promo-dec.png" download="12月FD-Promo利率排行-InvestWithMeng.png">↓ 下载这张图</a>
+    </figure>
+    <div>
+      <h2>12月 FD Promo 利率排行</h2>
+      <p>15 家银行，几%、放多久、最低多少钱、有什么条件，一张图看完。利率最高的 3 个：</p>
+      <div class="top3">
+        <div class="card"><div><b>HSBC</b><span>6个月 · 最低 RM50,000 · 新 Premier 客户</span></div><em>4.28%</em></div>
+        <div class="card"><div><b>Al Rajhi</b><span>12个月 · 最低 RM500 · Islamic · App</span></div><em>4.20%</em></div>
+        <div class="card"><div><b>RHB 等 5 家</b><span>12个月 / 6个月 · 条件各不同</span></div><em>4.10%</em></div>
+      </div>
+      <details>
+        <summary>看文字版表格（15 家银行）</summary>
+        <table id="tbl">
+          <thead><tr><th>银行</th><th class="n">利率 p.a.</th><th>期限</th><th class="n">最低存款</th><th>备注</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </details>
+      <p class="note" style="margin-top:16px">利率高不一定适合你：先看<b>最低存款</b>、是不是<b>只限新客户</b>、要不要 <b>fresh funds</b>。</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <h2>到期前，打开银行 App 检查 3 样东西</h2>
+    <div class="steps3">
+      <div class="card"><h3>检查几时到期</h3><p>把到期日放进手机日历，<b>提早一个星期</b>提醒自己。</p></div>
+      <div class="card"><h3>看到期后会怎样</h3><p>写着 <b>Auto Renew</b>，不一定帮你续 promotion rate，可能变回普通利率。</p></div>
+      <div class="card"><h3>现在哪里利息比较好</h3><p>很多 promotion 只做到月底。12 月到期的，对照上面的利率表看一看。</p></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <h2>放钱前要注意</h2>
+    <ul class="checks two">
+      <li>每间银行都有自己的 <b>Terms &amp; Conditions</b>，放钱前请看清楚。</li>
+      <li>有些 promo 只限<b>新客户</b>、<b>fresh funds</b>，或要在分行办理。</li>
+      <li>FD 提早取出，一般会<b>少拿或拿不到利息</b>。</li>
+      <li>到期后自动续期，利率大多回到普通的 <b>1.65% – 2.45%</b>。</li>
+    </ul>
+  </section>
+</div>
+
+<section class="band contact-band">
+  <div class="wrap">
+    <div class="contact">
+      <div class="c-top"><img src="avatar.jpg" alt="Teck Meng"><div><b>Teck Meng · Invest with Meng</b><span>Unit Trust Consultant 信托基金顾问</span></div></div>
+      <p class="say">这笔钱几时要用？放 FD 还是有更适合的地方，我帮你一起看。</p>
+      <a class="btn btn-wa" data-wa="你好 Teck Meng，我看了 12月 FD promotion 利率表，想了解更多。">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.9 3 3 6.6 3 11.2c0 2.4 1.1 4.6 2.9 6.1L5 21l4.1-1.8c.9.2 1.9.4 2.9.4 5.1 0 9-3.6 9-8.2S17.1 3 12 3z"/></svg>
+        WhatsApp 联系 Teck Meng
+      </a>
+      <p class="c-num"><a href="tel:+60127763898">012-776 3898</a> · 点击后可自行发送讯息</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>本页内容仅供教育参考，不构成投资或财务建议。利率资料整理于 2026年12月11日，各银行可能随时更改，请以银行官方公布和条款为准。</p>
+    <div class="src"><a href="https://www.bnm.gov.my" target="_blank" rel="noopener">BNM</a><a href="https://www.pidm.gov.my" target="_blank" rel="noopener">PIDM</a><a href="https://www.instagram.com/investwithmeng" target="_blank" rel="noopener">Instagram</a></div>
+  </div>
+</footer>
+
+<script src="site.js?v=20261211b"></script>
+<script>
+const BANKS = [
+ ["HSBC","4.28","6个月","RM50,000","Premier · 新 Premier 客户"],
+ ["Al Rajhi","4.20","12个月","RM500","Islamic · App · 9个月 4.15%"],
+ ["RHB","4.10","12个月","RM1,000","Online · 额满即止"],
+ ["OCBC","4.10","12个月","RM10,000","Islamic · 6个月 4.05%"],
+ ["Standard Chartered","4.10","6/12个月","RM50,000","fresh funds · 分行办理"],
+ ["UOB","4.10","6个月","RM10,000","只限新客户 · 需开新户口"],
+ ["Public Bank","4.10","12个月","RM10,000","RCB · 只限 Red Carpet 客户"],
+ ["Maybank","4.05","6/12个月","RM5,000","Islamic · Online · eIFD-i"],
+ ["CIMB","4.05","12个月","RM1,000","Online · 至 8 Jan 2027"],
+ ["MBSB","4.00","6/12个月","RM1,000","Islamic · rollover 也可以"],
+ ["Bank Muamalat","4.00","12个月","RM10,000","Islamic · 需另存 RM5k"],
+ ["AmBank","3.95","6个月","RM1,000","Online · AmOnline eFD"],
+ ["Hong Leong","3.95","6个月","RM1,000","Online · 至 12 Jan 2027"],
+ ["Public Bank eFD","3.90","12个月","RM5,000","Online · 经 FPX 办理"],
+ ["GXBank","3.80","6个月","RM1","App · Bonus Pocket"],
+];
+document.querySelector("#tbl tbody").innerHTML = BANKS.map(b =>
+  `<tr><td><b>${b[0]}</b></td><td class="n k">${b[1]}%</td><td>${b[2]}</td><td class="n">${b[3]}</td><td>${b[4]}</td></tr>`).join("");
+
+const $ = id => document.getElementById(id);
+const num = v => parseFloat(String(v).replace(/[^\d.]/g, "")) || 0;
+const rm = v => "RM" + Math.round(v).toLocaleString("en-US");
+function calc() {
+  const a = num($("amt").value), p = num($("pr").value), n = num($("nr").value);
+  const yp = a * p / 100, yn = a * n / 100;
+  $("lost").textContent = rm(Math.max(0, yp - yn));
+  $("detail").textContent = `Promotion 一年拿 ${rm(yp)}，普通利率只拿 ${rm(yn)}。`;
+}
+$("amt").addEventListener("input", e => {
+  const d = e.target.value.replace(/[^\d]/g, "").slice(0, 9);
+  e.target.value = d ? Number(d).toLocaleString("en-US") : "";
+  calc();
+});
+["pr", "nr"].forEach(id => $(id).addEventListener("input", calc));
+calc();
+</script>
+</body>
+</html>
