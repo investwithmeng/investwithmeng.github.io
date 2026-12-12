@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Invest with Meng · 陪你聊理财</title>
-<meta name="claude:search" content="A Chinese-language home page for a Malaysian personal-finance creator and unit trust consultant. A sticky top bar with a WhatsApp button, a large portrait beside the headline, a year-end PRS countdown, cards for each video topic (EPF Account 3, PRS tax relief, a salary checklist), an about-me section and a contact card with photo, phone number and WhatsApp button. Pale sage page with forest-green blocks and cream-gold accents at full website width.">
+<meta name="claude:search" content="A Chinese-language home page for a Malaysian personal-finance creator and unit trust consultant. A sticky top bar with a WhatsApp button, a large portrait beside the headline, a year-end PRS countdown, cards for each video topic (EPF Account 3, PRS tax relief, a salary checklist, a payday money planner), an about-me section and a contact card with photo, phone number and WhatsApp button. Pale sage page with forest-green blocks and cream-gold accents at full website width.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="EPF、投资、PRS 扣税，让理财简单一点。看完视频，在这里拿完整资料。">
 <meta property="og:title" content="Invest with Meng · 陪你聊理财">
@@ -49,7 +49,8 @@ a.topic:hover{transform:translateY(-3px);border-color:var(--ink)}
 .topic .t{font-size:20px;font-weight:800;line-height:1.35}
 .topic .s{color:var(--muted);font-size:15px;line-height:1.55;flex:1}
 .topic .more{font-weight:800;color:var(--teal);font-size:15px;margin-top:6px}
-.topic.soon{border-style:dashed;background:transparent;grid-column:1/-1}
+.topic.soon{border-style:dashed;background:transparent;grid-column:span 3}
+@media(max-width:1000px){.topic.soon{grid-column:auto}}
 .topic.soon .more{color:var(--muted)}
 
 /* 认识我 */
@@ -110,6 +111,12 @@ a.topic:hover{transform:translateY(-3px);border-color:var(--ink)}
         <p>每支视频的完整资料，都在这里。</p>
       </div>
       <div class="topics">
+        <a class="topic" href="payday.html">
+          <span class="tag">出粮分配表</span>
+          <span class="t">出粮先算 3 个数</span>
+          <span class="s">必须钱、未来的你、现在的你，输入薪水马上分好。</span>
+          <span class="more">查看更详细的资料 →</span>
+        </a>
         <a class="topic" href="fd.html">
           <span class="tag">FD Promotion</span>
           <span class="t">12月 FD 利率排行，15 家银行一张图</span>
