@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>5 Salary Formulas Checklist · Invest with Meng</title>
+<meta name="claude:search" content="A Chinese-language salary checklist page: visitors type their monthly salary and five money targets (passive income goal ×200, emergency fund ×3, essential spending cap ×0.5, monthly investing ×0.2, income reserve ×60) update live, each with tick boxes that are remembered, a one-glance summary table, an intro card for the author and a WhatsApp button. Pale sage page with forest-green blocks and amber key numbers in one phone-width column, like a fill-in worksheet.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Enter your monthly salary to get 5 numbers worth knowing: passive income target, emergency fund, spending cap, monthly investing and income reserve.">
+<meta property="og:title" content="5 Salary Formulas Checklist">
+<meta property="og:description" content="Enter your monthly salary to get 5 numbers, then tick off how far you’ve got.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;700;800;900&family=Noto+Sans+SC:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="../style.css?v=20261216">
+<style>
+/* 月薪输入 */
+.salary{margin-top:0;background:var(--solid);color:var(--on-solid);border-radius:18px;padding:20px 22px}
+.salary label{display:block;font-weight:800;font-size:17px;margin-bottom:10px}
+.salary .in{display:flex;align-items:center;gap:10px;background:var(--paper);color:var(--ink);border-radius:12px;padding:6px 16px}
+.salary .in span{font-weight:900;font-size:22px;color:var(--teal)}
+.salary input{flex:1;border:0;background:transparent;color:var(--ink);font:900 clamp(26px,7vw,34px)/1.3 "Libre Franklin",system-ui,sans-serif;padding:6px 0;width:100%;font-variant-numeric:tabular-nums}
+.salary input:focus{outline:none}
+.salary .in:focus-within{outline:3px solid var(--on-solid);outline-offset:3px}
+.salary small{display:block;margin-top:10px;font-size:14px;opacity:.8}
+.progress{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:15px;color:var(--muted)}
+.progress .track{flex:1;height:10px;border-radius:6px;background:var(--line);overflow:hidden}
+.progress .fill{height:100%;width:0;background:var(--teal);border-radius:6px;transition:width .25s}
+.progress b{color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* 5 个公式 */
+.formulas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+@media(max-width:860px){.formulas{grid-template-columns:1fr}}
+.sumcell h2{margin:4px 0 14px}
+.f{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px}
+.f header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.f .n{width:40px;height:40px;border-radius:50%;background:var(--solid);color:var(--on-solid);display:grid;place-items:center;font-weight:900;font-size:19px;flex:none}
+.f h3{margin:0;font-size:21px;line-height:1.3;font-weight:900}
+.f .fx{display:inline-block;font-weight:900;font-size:17px;color:var(--teal);background:var(--teal-bg);padding:4px 14px;border-radius:8px;margin-bottom:10px}
+.f p{margin:0 0 14px;font-size:16px}
+.f .amt{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;background:var(--bg);border-radius:12px;padding:12px 16px;margin-bottom:6px}
+.f .amt span{color:var(--muted);font-size:15px}
+.f .amt b{font-size:clamp(24px,6.5vw,30px);font-weight:900;color:var(--claret);font-variant-numeric:tabular-nums;font-family:"Libre Franklin",system-ui,sans-serif}
+.f .sub{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted);padding:2px 16px}
+.f .sub b{color:var(--ink);font-variant-numeric:tabular-nums}
+.f .note{font-size:14px;margin:8px 0 0;padding:10px 14px}
+.ticks{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.ticks label{display:flex;align-items:flex-start;gap:12px;cursor:pointer;padding:10px 12px;border-radius:10px;border:1px solid var(--line);font-weight:700;font-size:16px;line-height:1.45}
+.ticks input{appearance:none;flex:none;width:24px;height:24px;margin:0;border:2.5px solid var(--teal);border-radius:6px;background:var(--paper);display:grid;place-items:center;cursor:pointer}
+.ticks input::after{content:"";width:12px;height:7px;border:solid var(--on-solid);border-width:0 0 3px 3px;transform:rotate(-45deg) translate(1px,-1px);opacity:0}
+.ticks input:checked{background:var(--teal);border-color:var(--teal)}
+.ticks input:checked::after{opacity:1}
+.ticks label:has(input:checked){background:var(--teal-bg);border-color:var(--teal-bg)}
+
+/* 一页看完 */
+.sum{width:100%;border-collapse:collapse;font-size:16px;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.sum th,.sum td{padding:12px 10px;text-align:left;border-bottom:1px solid var(--line)}
+.sum th{font-size:13px;color:var(--muted);font-weight:700;background:var(--bg)}
+.sum tr:last-child td{border-bottom:0}
+.sum td:last-child,.sum th:last-child{text-align:right}
+.sum td:last-child{font-weight:900;color:var(--claret);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sum td:nth-child(2){white-space:nowrap;color:var(--teal);font-weight:800}
+.sum td:first-child{white-space:nowrap;font-weight:700}
+.sum small{display:block;color:var(--muted);font-weight:400;font-size:13px}
+
+/* 下一步 */
+.help{display:grid;gap:12px;margin:18px 0 6px}
+@media(min-width:560px){.help{grid-template-columns:1fr 1fr}}
+.help div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.help b{display:block;font-size:17px;color:var(--solid)}
+.help span{font-size:15px;color:var(--muted)}
+
+@media print{.site-head,.contact-band,.salary small{display:none}.f{break-inside:avoid}}
+</style>
+<style>@media(max-width:480px){table{font-size:12.5px}th,td{padding:7px 3px!important;white-space:normal!important;letter-spacing:0!important}}</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="index.html"><img class="mark" src="../avatar.jpg" alt=""><span><b>Invest with Meng</b><small>Teck Meng · Let’s talk money</small></span></a>
+    <nav class="nav" aria-label="Main pages"><a class="lang" href="../checklist.html" lang="zh-Hans" hreflang="zh-Hans">中文</a><a href="index.html">Home</a></nav>
+    <a class="head-wa" data-wa="Hi Teck Meng, I saw the 5 Salary Formulas Checklist and would like help checking my numbers." aria-label="WhatsApp Teck Meng">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.9 3 3 6.6 3 11.2c0 2.4 1.1 4.6 2.9 6.1L5 21l4.1-1.8c.9.2 1.9.4 2.9.4 5.1 0 9-3.6 9-8.2S17.1 3 12 3z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <header class="band page-hero">
+    <div>
+      <span class="tag">5 Salary Formulas · Checklist</span>
+      <h1>Use your salary<br>to work out <span class="key">5 numbers</span></h1>
+      <p class="lede">Every formula starts from your monthly salary. Enter it, the numbers fill in, then tick what you’ve done.</p>
+    </div>
+
+    <div>
+    <div class="salary">
+      <label for="salary">My monthly salary</label>
+      <div class="in"><span>RM</span><input id="salary" type="text" inputmode="numeric" autocomplete="off" value="5,000" aria-describedby="salary-hint"></div>
+      <small id="salary-hint">Until you enter one, RM5,000 is used as an example. Your figures are stored only on your own phone.</small>
+    </div>
+    <div class="progress"><div class="track"><div class="fill" id="fill"></div></div><span>Done <b id="done">0</b> / <b id="total">8</b></span></div>
+    </div>
+  </header>
+
+  <section class="band">
+    <div class="formulas">
+
+      <article class="f">
+        <header><span class="n">1</span><h3>Passive income target</h3></header>
+        <span class="fx">= monthly income × 200</span>
+        <p>Save this much and, assuming a 6% yearly return, what you get back each month on average equals your current monthly income.</p>
+        <div class="amt"><span>Your target</span><b data-out="200">RM1,000,000</b></div>
+        <div class="sub"><span>6% yearly return</span><b data-out="12">RM60,000</b></div>
+        <div class="sub"><span>Average per month</span><b data-out="1">RM5,000</b></div>
+        <p class="note">6% is only an assumption. Real returns vary every year and are not fixed income.</p>
+        <ul class="ticks">
+          <li><label><input type="checkbox" data-k="1a">I know my long-term target</label></li>
+        </ul>
+      </article>
+
+      <article class="f">
+        <header><span class="n">2</span><h3>emergency savings</h3></header>
+        <span class="fx">= monthly salary × 3</span>
+        <p>Money you should have ready now. Not for investing or spending: keep it in the bank untouched unless there’s a real emergency.</p>
+        <div class="amt"><span>You need</span><b data-out="3">RM15,000</b></div>
+        <ul class="ticks">
+          <li><label><input type="checkbox" data-k="2a">Saved already, or saving now</label></li>
+          <li><label><input type="checkbox" data-k="2b">Kept in an account I can reach any time</label></li>
+        </ul>
+      </article>
+
+      <article class="f">
+        <header><span class="n">3</span><h3>Monthly essential spending cap</h3></header>
+        <span class="fx">= monthly salary × 0.5</span>
+        <p>Try to keep what you must pay each month under this, including car loan, home loan, insurance and transport.</p>
+        <div class="amt"><span>Monthly maximum</span><b data-out="0.5">RM2,500</b></div>
+        <ul class="ticks">
+          <li><label><input type="checkbox" data-k="3a">I’ve listed my monthly essentials</label></li>
+          <li><label><input type="checkbox" data-k="3b">The total is within the cap</label></li>
+        </ul>
+      </article>
+
+      <article class="f">
+        <header><span class="n">4</span><h3>Monthly investing</h3></header>
+        <span class="fx">= monthly salary × 0.2</span>
+        <p>The suggested amount to invest each month. Set it aside right after payday, before other spending.</p>
+        <div class="amt"><span>Invest monthly</span><b data-out="0.2">RM1,000</b></div>
+        <ul class="ticks">
+          <li><label><input type="checkbox" data-k="4a">I’ve set a fixed monthly investment</label></li>
+        </ul>
+      </article>
+
+      <article class="f">
+        <header><span class="n">5</span><h3>Income reserve</h3></header>
+        <span class="fx">= monthly salary × 12 × 5</span>
+        <p>Money you’d need if you fell ill and couldn’t work: about 5 years of income.</p>
+        <div class="amt"><span>You need</span><b data-out="60">RM300,000</b></div>
+        <ul class="ticks">
+          <li><label><input type="checkbox" data-k="5a">I’ve checked whether my savings and cover add up to enough</label></li>
+        </ul>
+      </article>
+
+      <div class="sumcell">
+        <h2>One-page summary</h2>
+        <table class="sum">
+          <thead><tr><th>Item</th><th>Formula</th><th>Your number</th></tr></thead>
+          <tbody>
+            <tr><td>Passive income target</td><td>× 200</td><td data-out="200">RM1,000,000</td></tr>
+            <tr><td>emergency savings</td><td>× 3</td><td data-out="3">RM15,000</td></tr>
+            <tr><td>Essential spending cap<small>Monthly</small></td><td>× 0.5</td><td data-out="0.5">RM2,500</td></tr>
+            <tr><td>Monthly investing<small>Monthly</small></td><td>× 0.2</td><td data-out="0.2">RM1,000</td></tr>
+            <tr><td>Income reserve</td><td>× 12 × 5</td><td data-out="60">RM300,000</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:15px;color:var(--muted);margin-top:14px">These formulas are guides, not hard rules. Everyone’s income, family and goals differ, so adjust to your own situation.</p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <section class="band cols" id="me">
+    <div>
+      <h2>Got your 5 numbers. What next?</h2>
+      <p>Tell me your salary and goals, and we’ll work out how to arrange these 5 numbers and which to start with.</p>
+    </div>
+    <div class="help" style="margin:0">
+      <div><b>Help me check my 5 numbers</b><span>Emergency fund, spending and investing, item by item.</span></div>
+      <div><b>How much PRS can save you</b><span>See the estimated saving for your income.</span></div>
+      <div><b>Using EPF Account 3</b><span>How to make better use of money you can withdraw any time.</span></div>
+      <div><b>Year-end tax check</b><span>Don’t miss insurance, Lifestyle, SSPN and other reliefs.</span></div>
+    </div>
+  </section>
+</div>
+
+<section class="band contact-band">
+  <div class="wrap">
+    <div class="contact">
+      <div class="c-top"><img src="../avatar.jpg" alt="Teck Meng"><div><b>Teck Meng · Invest with Meng</b><span>Unit Trust Consultant</span></div></div>
+      <p class="say">Got your 5 numbers and want to plan what to do first?</p>
+      <a class="btn btn-wa" data-wa="Hi Teck Meng, I saw the 5 Salary Formulas Checklist and would like help checking my numbers.">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.9 3 3 6.6 3 11.2c0 2.4 1.1 4.6 2.9 6.1L5 21l4.1-1.8c.9.2 1.9.4 2.9.4 5.1 0 9-3.6 9-8.2S17.1 3 12 3z"/></svg>
+        WhatsApp Teck Meng
+      </a>
+      <p class="c-num"><a href="tel:+60127763898">012-776 3898</a> · You send the message yourself after tapping</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Money matters, sorted out together. This page is for education only and is not investment, tax or financial advice.</p>
+  </div>
+</footer>
+
+<script src="site.js?v=20261211b"></script>
+<script>
+{
+  const KEY = "iwm-salary-checklist";
+  const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+  const input = document.getElementById("salary");
+  const boxes = [...document.querySelectorAll(".ticks input")];
+  const fmt = (n) => "RM" + Math.round(n).toLocaleString("en-MY");
+  const num = () => Number(String(input.value).replace(/[^\d.]/g, "")) || 0;
+
+  const save = () => localStorage.setItem(KEY, JSON.stringify({
+    salary: input.value, ticks: boxes.filter((b) => b.checked).map((b) => b.dataset.k)
+  }));
+
+  const run = () => {
+    const s = num();
+    for (const el of document.querySelectorAll("[data-out]")) {
+      // ×12 是「每年 6% 回报」：月薪 × 200 × 6% = 月薪 × 12
+      el.textContent = s ? fmt(s * Number(el.dataset.out)) : "RM —";
+    }
+  };
+  const tally = () => {
+    const done = boxes.filter((b) => b.checked).length;
+    document.getElementById("done").textContent = done;
+    document.getElementById("total").textContent = boxes.length;
+    document.getElementById("fill").style.width = (done / boxes.length * 100) + "%";
+  };
+
+  if (saved.salary) input.value = saved.salary;
+  for (const b of boxes) b.checked = (saved.ticks || []).includes(b.dataset.k);
+
+  input.addEventListener("input", () => { run(); save(); });
+  input.addEventListener("blur", () => { const s = num(); if (s) input.value = s.toLocaleString("en-MY"); save(); });
+  input.addEventListener("focus", () => input.select());
+  for (const b of boxes) b.addEventListener("change", () => { tally(); save(); });
+  run(); tally();
+}
+</script>
+</body>
+</html>

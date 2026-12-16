@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How Much Do You Need to Retire · Invest with Meng</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Enter a few numbers to see roughly what you need for retirement, the gap, and how much to save monthly.">
+<meta property="og:title" content="How much do you need to retire? See for yourself">
+<meta property="og:description" content="Enter your age, monthly spending and EPF to see your retirement gap and monthly saving.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;700;800;900&family=Noto+Sans+SC:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="../style.css?v=20261216">
+<style>
+.form{background:var(--solid);color:var(--on-solid);border-radius:18px;padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form label,.form .grp{display:block}
+.form .full{grid-column:1/-1}
+.form small{display:block;font-size:14px;font-weight:700;margin-bottom:6px;line-height:1.4}
+.money{display:flex;align-items:center;gap:8px;background:var(--paper);color:var(--ink);border-radius:12px;padding:2px 14px}
+.money span{font-weight:900;color:var(--teal)}
+.money input{flex:1;border:0;background:transparent;color:var(--ink);font:900 20px/1.3 "Libre Franklin",system-ui,sans-serif;padding:10px 0;width:100%}
+.money input:focus{outline:none}
+.money:focus-within{outline:3px solid var(--on-solid);outline-offset:2px}
+.seg{display:flex;border-radius:12px;padding:3px;gap:2px;background:var(--paper)}
+.seg button{flex:1;font:inherit;font-weight:800;font-size:15px;border:0;background:transparent;color:var(--ink);border-radius:9px;cursor:pointer;min-height:44px}
+.seg button[aria-pressed=true]{background:var(--solid);color:var(--on-solid)}
+.fine{font-size:13px;opacity:.85;margin:0}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.r{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px;border-top:6px solid var(--neutral)}
+.r.have{border-top-color:var(--teal)}.r.gap{border-top-color:var(--claret)}
+.r small{display:block;color:var(--muted);font-size:14px;font-weight:700}
+.r b{display:block;font:900 clamp(28px,4vw,36px)/1.2 "Libre Franklin",system-ui,sans-serif;font-variant-numeric:tabular-nums;margin:4px 0}
+.r.gap b{color:var(--claret)}
+.r span{display:block;font-size:15px;color:var(--muted);line-height:1.5}
+.big{background:var(--solid);color:var(--on-solid);border-radius:18px;padding:24px;text-align:center;margin-top:14px}
+.big b{display:block;font:900 clamp(40px,9vw,60px)/1.15 "Libre Franklin",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.big p{margin:0}
+.late{margin-top:14px}
+@media(max-width:760px){.res{grid-template-columns:1fr}}
+@media(max-width:480px){.form{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="index.html"><img class="mark" src="../avatar.jpg" alt=""><span><b>Invest with Meng</b><small>Teck Meng · Let’s talk money</small></span></a>
+    <nav class="nav" aria-label="Main pages"><a class="lang" href="../retirement.html" lang="zh-Hans" hreflang="zh-Hans">中文</a><a href="index.html">Home</a></nav>
+    <a class="head-wa" data-wa="Hi Teck Meng, I used the retirement calculator and would like you to take a look." aria-label="WhatsApp Teck Meng">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.9 3 3 6.6 3 11.2c0 2.4 1.1 4.6 2.9 6.1L5 21l4.1-1.8c.9.2 1.9.4 2.9.4 5.1 0 9-3.6 9-8.2S17.1 3 12 3z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <header class="band page-hero">
+    <div>
+      <span class="tag">Retirement Calculator</span>
+      <h1>How much do you need<br><span class="key">to retire?</span></h1>
+      <p class="lede">Enter a few numbers to see what you need, where you are now, and how much more to save each month.</p>
+    </div>
+
+    <form class="form" onsubmit="return false">
+      <label><small>Your age now</small><span class="money"><input id="age" data-f inputmode="numeric" value="35"></span></label>
+      <label><small>Retirement age</small><span class="money"><input id="retire" data-f inputmode="numeric" value="60"></span></label>
+      <label><small>Monthly spending now</small><span class="money"><span>RM</span><input id="spend" data-f inputmode="numeric" value="3,000"></span></label>
+      <label><small>Years in retirement</small><span class="money"><input id="years" data-f inputmode="numeric" value="20"></span></label>
+      <label><small>EPF balance now (see i-Akaun)</small><span class="money"><span>RM</span><input id="epf" data-f inputmode="numeric" value="80,000"></span></label>
+      <label><small>Monthly EPF contribution (you + employer)</small><span class="money"><span>RM</span><input id="epfm" data-f inputmode="numeric" value="920"></span></label>
+      <label class="full"><small>Other retirement savings (PRS, Unit Trust, FD, cash)</small><span class="money"><span>RM</span><input id="other" data-f inputmode="numeric" value="0"></span></label>
+      <div class="grp full"><small id="infL">Assumed yearly price rise</small>
+        <div class="seg" role="group" aria-labelledby="infL" data-seg="inf"><button type="button" data-v="0">None</button><button type="button" data-v="2">2%</button><button type="button" data-v="3">3%</button><button type="button" data-v="4">4%</button></div></div>
+      <div class="grp full"><small id="retL">Assumed yearly growth of savings</small>
+        <div class="seg" role="group" aria-labelledby="retL" data-seg="ret"><button type="button" data-v="0">Principal only</button><button type="button" data-v="3">3%</button><button type="button" data-v="4">4%</button><button type="button" data-v="5">5%</button></div></div>
+      <p class="fine full">An example is filled in; replace it with your own numbers. They stay on this phone / computer.</p>
+    </form>
+  </header>
+
+  <section class="band" aria-live="polite">
+    <h2>Your result</h2>
+    <p id="warn" class="note" hidden></p>
+    <div id="out">
+      <div class="res">
+        <div class="r"><small>Needed at retirement</small><b id="need"></b><span id="needNote"></span></div>
+        <div class="r have"><small>At this rate you’ll have</small><b id="have"></b><span>EPF and other retirement savings combined.</span></div>
+        <div class="r gap"><small id="gapT">Shortfall</small><b id="gap"></b><span id="gapNote"></span></div>
+      </div>
+      <div class="big"><p>Extra to save each month from now</p><b id="monthly"></b><p id="monthNote"></p></div>
+      <p class="note late" id="late"></p>
+    </div>
+  </section>
+
+  <section class="band">
+    <h2>After calculating, do these 3 things</h2>
+    <ol class="steps">
+      <li><b>Open your EPF i-Akaun</b>See what you really have and put the real figures above.</li>
+      <li><b>Set a monthly amount you can manage</b>Start even if you can’t reach the figure above, and add more when your pay rises.</li>
+      <li><b>Choose where to keep it</b>For example PRS: up to RM3,000 a year is tax relief (for a limited period, per LHDN), but early withdrawal is restricted. Investments can go up or down.</li>
+    </ol>
+  </section>
+
+  <section class="band">
+    <div class="note">
+      <b>How this is calculated: </b>Amount needed = monthly spending at retirement × 12 × years retired. Spending at retirement is today’s spending grown by price rises. Returns and price rises during retirement are assumed to cancel out. Pay rises are not counted, and later EPF withdrawals are not deducted.
+    </div>
+  </section>
+</div>
+
+<section class="band contact-band">
+  <div class="wrap">
+    <div class="contact">
+      <div class="c-top"><img src="../avatar.jpg" alt="Teck Meng"><div><b>Teck Meng · Invest with Meng</b><span>Unit Trust Consultant</span></div></div>
+      <p class="say">Big gap? Don’t worry. Send a message and we’ll see where you can start.</p>
+      <a class="btn btn-wa" data-wa="Hi Teck Meng, I used the retirement calculator and would like you to take a look.">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.9 3 3 6.6 3 11.2c0 2.4 1.1 4.6 2.9 6.1L5 21l4.1-1.8c.9.2 1.9.4 2.9.4 5.1 0 9-3.6 9-8.2S17.1 3 12 3z"/></svg>
+        WhatsApp Teck Meng
+      </a>
+      <p class="c-num"><a href="tel:+60127763898">012-776 3898</a> · You send the message yourself after tapping</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>This page is for education only and is not investment, tax or financial advice. Results are simple estimates based on assumptions; price rises and returns are not guaranteed. Investing carries risk and you may lose capital. Read the Product Disclosure Sheet (PDS) before investing.</p>
+  </div>
+</footer>
+
+<script src="site.js?v=20261211b"></script>
+<script>
+{
+  const KEY = "iwm-retire";
+  const $ = (id) => document.getElementById(id);
+  const val = (id) => Math.max(0, Number($(id).value.replace(/[^\d.]/g, "")) || 0);
+  const rm = (n) => "RM" + Math.round(n).toLocaleString("en-MY");
+  const fields = [...document.querySelectorAll("[data-f]")];
+  const pick = { inf: 3, ret: 4 };
+  let stored = null;
+  try { stored = JSON.parse(localStorage.getItem(KEY) || "null"); } catch {}
+  if (stored) { Object.assign(pick, stored.pick); for (const i of fields) if (stored.f[i.id] != null) i.value = stored.f[i.id]; }
+
+  // 每个月存 1 块钱，存 m 个月后变成多少
+  const factor = (m, r) => (r ? (Math.pow(1 + r, m) - 1) / r : m);
+
+  const run = () => {
+    const n = val("retire") - val("age");
+    const ok = n > 0 && val("spend") > 0 && val("years") > 0;
+    $("out").hidden = !ok; $("warn").hidden = ok;
+    if (!ok) { $("warn").textContent = "Please check: retirement age must be above your current age, and monthly spending and years must be more than 0."; return; }
+
+    const inf = pick.inf / 100, ret = pick.ret / 100, r = ret / 12, m = n * 12;
+    const future = val("spend") * Math.pow(1 + inf, n);
+    const need = future * 12 * val("years");
+    const have = (val("epf") + val("other")) * Math.pow(1 + ret, n) + val("epfm") * factor(m, r);
+    const gap = Math.max(0, need - have);
+    const monthly = gap / factor(m, r);
+
+    $("need").textContent = rm(need);
+    $("needNote").textContent = inf
+      ? n + " years from now, a lifestyle costing " + rm(val("spend")) + " today will cost about " + rm(future) + " a month."
+      : "Price rises not included; you’ll actually need more.";
+    $("have").textContent = rm(have);
+    $("gapT").textContent = gap ? "Shortfall" : "Surplus";
+    $("gap").textContent = rm(gap || have - need);
+    $("gapNote").textContent = gap ? "That’s how far you are from the goal." : "On these assumptions, you already have enough.";
+    $("monthly").textContent = rm(monthly);
+    $("monthNote").textContent = "Saving for " + n + " years" + (ret ? ", assuming yearly growth of " + pick.ret + "%" : ", principal only");
+    const late = n > 5;
+    $("late").hidden = !(late && gap);
+    if (late) $("late").innerHTML = "<b>Start 5 years later:</b> you’d need to save <b>" + rm(gap / factor(m - 60, r)) + "</b>. The earlier you start, the easier it is.";
+  };
+
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ pick, f: Object.fromEntries(fields.map((i) => [i.id, i.value])) })); } catch {} };
+  for (const seg of document.querySelectorAll("[data-seg]")) {
+    const k = seg.dataset.seg, btns = [...seg.children];
+    const mark = () => btns.forEach((b) => b.setAttribute("aria-pressed", Number(b.dataset.v) === pick[k]));
+    btns.forEach((b) => b.addEventListener("click", () => { pick[k] = Number(b.dataset.v); mark(); run(); save(); }));
+    mark();
+  }
+  for (const i of fields) {
+    i.addEventListener("input", () => { run(); save(); });
+    i.addEventListener("focus", () => i.select());
+  }
+  run();
+}
+</script>
+</body>
+</html>

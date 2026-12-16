@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>3 Payday Numbers · Invest with Meng</title>
+<meta name="claude:search" content="A Chinese-language payday planner for Malaysian workers: visitors enter their take-home pay and four must-pay costs (housing, food, transport, bills and family), and the page works out three numbers — must-pay money, money for 'future you' (half of what is left, at least 10% of pay) and money for 'today you' — with a health check of how heavy the must-pay share is, a five-rung money ladder (RM1,000 starter fund, clear high-interest debt, full emergency fund sized by job stability, PRS tax relief, long-term investing) showing which rung they are on and how many months to the next one, a save-half-of-every-raise calculator, an EPF note and a WhatsApp button. Pale blue page with navy blocks and gold money figures.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="No percentages to memorise. Work out what you must pay, then split the rest in half: one half for Future You, one for Present You. Enter your numbers to see which money step you’re on.">
+<meta property="og:title" content="3 numbers to work out on payday">
+<meta property="og:description" content="Must-pay money, Future You, Present You. Enter your take-home pay to see how much goes where this month and how many months until your next step.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;700;800;900&family=Noto+Sans+SC:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="../style.css?v=20261216">
+<style>
+:root{--warn:light-dark(#b3261e,#ff8a80);--warn-bg:light-dark(#fbe4e1,#3a1714);--ok-bg:var(--teal-bg)}
+
+/* 3 个数的定义 */
+.three{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+.three li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:2px 12px;align-items:baseline}
+.three i{width:14px;height:14px;border-radius:4px;align-self:center}
+.three b{font-size:17px}
+.three span{grid-column:2;color:var(--muted);font-size:15px;line-height:1.5}
+.c-need{background:var(--neutral)}.c-fut{background:var(--claret)}.c-now{background:var(--teal)}
+
+/* 输入卡 */
+.form{background:var(--solid);color:var(--on-solid);border-radius:18px;padding:22px}
+.form .lab{display:block;font-weight:800;font-size:16px;margin-bottom:8px}
+.money{display:flex;align-items:center;gap:8px;background:var(--paper);color:var(--ink);border-radius:12px;padding:4px 14px}
+.money span{font-weight:900;color:var(--teal)}
+.money input{flex:1;border:0;background:transparent;color:var(--ink);font:900 20px/1.3 "Libre Franklin",system-ui,sans-serif;padding:8px 0;width:100%;font-variant-numeric:tabular-nums}
+.money input:focus{outline:none}
+.money:focus-within{outline:3px solid var(--on-solid);outline-offset:2px}
+.money.big input{font-size:clamp(26px,7vw,32px)}
+.money.big span{font-size:20px}
+.needs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.needs small{display:block;font-size:14px;font-weight:700;margin-bottom:6px;opacity:.9}
+.needs .sum{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid color-mix(in srgb,var(--on-solid) 30%,transparent);padding-top:12px;font-weight:800}
+.needs .sum b{font:900 22px "Libre Franklin",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.form .fine{display:block;margin-top:12px;font-size:13px;opacity:.8}
+
+/* 结果 */
+.bar{display:flex;height:56px;border-radius:12px;overflow:hidden;gap:3px;margin:6px 0 18px}
+.bar div{display:grid;place-items:center;color:#fff;font-weight:900;font-size:16px;transition:flex-grow .25s;min-width:0;overflow:hidden;white-space:nowrap}
+.bar .c-fut{color:var(--on-claret)}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:760px){.res{grid-template-columns:1fr}}
+.r{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px;border-top:6px solid var(--neutral)}
+.r.fut{border-top-color:var(--claret)}.r.now{border-top-color:var(--teal)}
+.r small{display:block;color:var(--muted);font-size:14px;font-weight:700}
+.r b{display:block;font:900 clamp(30px,5vw,38px)/1.15 "Libre Franklin",system-ui,sans-serif;font-variant-numeric:tabular-nums;margin:4px 0}
+.r.fut b{color:var(--claret)}
+.r span{display:block;font-size:15px;color:var(--muted);line-height:1.5}
+.check{margin-top:18px;border-radius:14px;padding:16px 20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center}
+.check .pct{grid-row:1/3;font:900 40px/1 "Libre Franklin",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.check b{font-size:18px}
+.check p{margin:0;font-size:15px}
+.check.ok{background:var(--ok-bg)}.check.ok .pct{color:var(--teal)}
+.check.mid{background:color-mix(in srgb,var(--claret) 14%,var(--paper))}.check.mid .pct{color:var(--claret)}
+.check.bad{background:var(--warn-bg)}.check.bad .pct{color:var(--warn)}
+.epf{margin-top:14px}
+
+/* 钱的阶梯 */
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px}
+@media(max-width:760px){.opts{grid-template-columns:1fr}}
+.opt{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.opt .lab{display:block;font-weight:800;font-size:15px;margin-bottom:8px}
+.opt .money{background:var(--bg)}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:12px;padding:3px;gap:2px;background:var(--bg)}
+.seg button{flex:1;font:inherit;font-weight:800;font-size:14px;border:0;background:transparent;color:var(--ink);padding:6px 4px;border-radius:9px;cursor:pointer;min-height:44px;line-height:1.25}
+.seg button small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--solid);color:var(--on-solid)}
+.seg button[aria-pressed=true] small{color:inherit;opacity:.8}
+.ladder{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.rung{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 16px;background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;position:relative}
+.rung .n{grid-row:1/3;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:18px;background:var(--bg);color:var(--muted);border:2px solid var(--line)}
+.rung h3{margin:0;font-size:18px;font-weight:900;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.rung h3 em{font-style:normal;font-size:13px;font-weight:800;padding:2px 10px;border-radius:999px;background:var(--claret);color:var(--on-claret);display:none}
+.rung p{margin:0;font-size:15px;color:var(--muted)}
+.rung .act{grid-column:2;margin-top:10px;background:var(--bg);border-radius:10px;padding:12px 14px;font-size:16px;color:var(--ink);display:none}
+.rung .act b{color:var(--claret);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rung.done{opacity:.72}
+.rung.done .n{background:var(--teal);border-color:var(--teal);color:#fff;font-size:0}
+.rung.done .n::after{content:"✓";font-size:20px}
+.rung.here{border-color:var(--claret);box-shadow:0 10px 28px rgb(19 41 75 / .10)}
+.rung.here .n{background:var(--solid);border-color:var(--solid);color:var(--on-solid)}
+.rung.here h3 em,.rung.here .act{display:block}
+.rung.here h3 em{display:inline-block}
+
+/* 加薪 */
+.raise{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+@media(max-width:860px){.raise{grid-template-columns:1fr}}
+.raise .opt{max-width:340px}
+.cmp{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;text-align:center}
+.cmp div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 10px}
+.cmp small{display:block;color:var(--muted);font-size:13px}
+.cmp b{display:block;font:900 clamp(22px,4vw,28px)/1.2 "Libre Franklin",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.cmp .after{border-color:var(--claret)}
+.cmp .after b{color:var(--claret)}
+.cmp>span{font-weight:900;color:var(--claret);font-size:22px}
+
+.tip{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px 26px;box-shadow:0 8px 24px rgb(19 41 75 / .06)}
+.tip h2{font-size:22px;margin:0 0 12px}
+.tip ul{margin:0;padding-left:1.2em;display:grid;gap:8px}
+.tip li::marker{color:var(--solid)}
+
+@media print{.site-head,.contact-band,.form .fine{display:none}.rung,.r{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="index.html"><img class="mark" src="../avatar.jpg" alt=""><span><b>Invest with Meng</b><small>Teck Meng · Let’s talk money</small></span></a>
+    <nav class="nav" aria-label="Main pages"><a class="lang" href="../payday.html" lang="zh-Hans" hreflang="zh-Hans">中文</a><a href="index.html">Home</a></nav>
+    <a class="head-wa" data-wa="Hi Teck Meng, I tried your 3 Payday Numbers and would like help with how to split my salary." aria-label="WhatsApp Teck Meng">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.9 3 3 6.6 3 11.2c0 2.4 1.1 4.6 2.9 6.1L5 21l4.1-1.8c.9.2 1.9.4 2.9.4 5.1 0 9-3.6 9-8.2S17.1 3 12 3z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <header class="band page-hero">
+    <div>
+      <span class="tag">Payday Planner · Teck Meng’s method</span>
+      <h1>On payday, work out<br><span class="key">3 numbers</span></h1>
+      <p class="lede">No percentages to memorise. Work out what you must pay, then split the rest in half: one half for Future You, one for Present You.</p>
+      <ul class="three">
+        <li><i class="c-need"></i><b>Must-pay money</b><span>Rent, food, transport, bills and money for family. These can’t be skipped.</span></li>
+        <li><i class="c-fut"></i><b>Future You</b><span>Half of what’s left, at least 10% of your pay. For emergency savings, costly debt and investing.</span></li>
+        <li><i class="c-now"></i><b>Present You</b><span>The other half, yours to enjoy. Eat well and go out, guilt-free.</span></li>
+      </ul>
+    </div>
+
+    <div class="form">
+      <label class="lab" for="pay">Monthly take-home (after EPF and SOCSO)</label>
+      <div class="money big"><span>RM</span><input id="pay" data-f inputmode="numeric" autocomplete="off" value="3,500"></div>
+      <div class="needs">
+        <label><small>Housing (rent / home loan)</small><span class="money"><span>RM</span><input data-f data-need id="n1" inputmode="numeric" autocomplete="off" value="800"></span></label>
+        <label><small>Food</small><span class="money"><span>RM</span><input data-f data-need id="n2" inputmode="numeric" autocomplete="off" value="600"></span></label>
+        <label><small>Transport (car loan, petrol, parking)</small><span class="money"><span>RM</span><input data-f data-need id="n3" inputmode="numeric" autocomplete="off" value="400"></span></label>
+        <label><small>Bills, instalments, family</small><span class="money"><span>RM</span><input data-f data-need id="n4" inputmode="numeric" autocomplete="off" value="300"></span></label>
+        <div class="sum"><span>Total must-pay</span><b data-v="need">RM2,100</b></div>
+      </div>
+      <small class="fine">An example is filled in; just replace it with your own numbers. They stay on your own phone and are never sent anywhere.</small>
+    </div>
+  </header>
+
+  <section class="band" aria-live="polite">
+    <h2>Your 3 numbers</h2>
+    <div class="bar" aria-hidden="true">
+      <div class="c-need" id="bN" style="flex-grow:60">60%</div>
+      <div class="c-fut" id="bF" style="flex-grow:20">20%</div>
+      <div class="c-now" id="bW" style="flex-grow:20">20%</div>
+    </div>
+    <div class="res">
+      <div class="r"><small>Must-pay money</small><b data-v="need">RM2,100</b><span>Has to be paid every month.</span></div>
+      <div class="r fut"><small>Future You</small><b data-v="fut">RM700</b><span data-v="futNote">Move it to a separate account on payday and pretend it isn’t there.</span></div>
+      <div class="r now"><small>Present You</small><b data-v="now">RM700</b><span>Spending money for this month. When it’s gone, stop.</span></div>
+    </div>
+    <div class="check mid" id="check">
+      <span class="pct" data-v="needPct">60%</span>
+      <b data-v="checkTitle">Must-pay money is on the high side</b>
+      <p data-v="checkTip">…</p>
+    </div>
+    <p class="note epf"><b>EPF already saves part of it for you: </b>your 11% plus your employer’s 12–13% go into your retirement account every month. “Future You” here means what you save on top of EPF.</p>
+  </section>
+
+  <section class="band" id="ladder">
+    <h2>Future You, one step at a time</h2>
+    <p style="color:var(--muted);margin-top:-6px">The same ringgit belongs in different places at different stages. Fill in the 3 numbers below to see your step.</p>
+    <div class="opts">
+      <div class="opt"><label class="lab" for="saved">Emergency savings now</label><span class="money"><span>RM</span><input id="saved" data-f inputmode="numeric" autocomplete="off" value="3,000"></span></div>
+      <div class="opt"><label class="lab" for="debt">Credit card / personal loan owed</label><span class="money"><span>RM</span><input id="debt" data-f inputmode="numeric" autocomplete="off" value="0"></span></div>
+      <div class="opt"><span class="lab" id="jobLab">How stable is your job?</span>
+        <div class="seg" role="group" aria-labelledby="jobLab">
+          <button type="button" data-job="3" aria-pressed="false">Very stable<small>Government, big company</small></button>
+          <button type="button" data-job="6" aria-pressed="true">Average<small>Employee</small></button>
+          <button type="button" data-job="9" aria-pressed="false">Irregular<small>Commission, self-employed</small></button>
+        </div>
+      </div>
+    </div>
+
+    <ol class="ladder">
+      <li class="rung" data-r="1"><span class="n">1</span><h3>Starter fund RM1,000<em>You are here</em></h3><p>A small buffer for surprise costs, so you don’t reach for the card.</p><div class="act" data-v="act1"></div></li>
+      <li class="rung" data-r="2"><span class="n">2</span><h3>months<em>You are here</em></h3><p>Credit card interest can reach 15–18% a year, more than investments return. Clearing it first is like earning that interest for certain.</p><div class="act" data-v="act2"></div></li>
+      <li class="rung" data-r="3"><span class="n">3</span><h3>Fill the emergency fund<em>You are here</em></h3><p>Target = must-pay money × <span data-v="months">6</span> months = <b class="key" data-v="target">RM12,600</b>. The less stable your job, the more months to save.</p><div class="act" data-v="act3"></div></li>
+      <li class="rung" data-r="4"><span class="n">4</span><h3>Claim the tax relief<em>You are here</em></h3><p>RM250 a month into PRS is RM3,000 a year, exactly the full PRS relief. If you pay tax, this step pays back first.</p><div class="act" data-v="act4"></div></li>
+      <li class="rung" data-r="5"><span class="n">5</span><h3>Long-term investing<em>Alongside</em></h3><p>Invest the rest every month, diversified and long term, ignoring short-term ups and downs.</p><div class="act" data-v="act5"></div></li>
+    </ol>
+  </section>
+
+  <section class="band raise">
+    <div>
+      <h2>Got a raise? Half goes to Future You</h2>
+      <p>With every raise, send half of the increase to “Future You” first and enjoy the other half. Life gets better and your saving rate grows each year.</p>
+      <div class="opt"><label class="lab" for="rise">This raise (monthly take-home)</label><span class="money"><span>RM</span><input id="rise" data-f inputmode="numeric" autocomplete="off" value="300"></span></div>
+    </div>
+    <div>
+      <div class="cmp">
+        <div><small>Saved monthly now</small><b data-v="futNow">RM700</b><small data-v="rateNow">Share of pay: 20%</small></div>
+        <span aria-hidden="true">→</span>
+        <div class="after"><small>Saved monthly after raise</small><b data-v="futNew">RM850</b><small data-v="rateNew">Share of pay: 22%</small></div>
+      </div>
+      <p style="font-size:15px;color:var(--muted);margin:14px 0 0" data-v="riseNote">RM300 raise: RM150 more saved, RM150 more to spend.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="tip">
+      <h2>Teck Meng’s tips</h2>
+      <ul>
+        <li>Can’t save 10%? Start at 5% or whatever suits you, with basic living costs and bills covered first.</li>
+        <li>If money runs short, check your spending and savings target first. Don’t borrow just to save.</li>
+        <li>Build an emergency fund that suits you before thinking about long-term investing.</li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<section class="band contact-band">
+  <div class="wrap">
+    <div class="contact">
+      <div class="c-top"><img src="../avatar.jpg" alt="Teck Meng"><div><b>Teck Meng · Invest with Meng</b><span>Unit Trust Consultant</span></div></div>
+      <p class="say">Not sure how to cut must-pay money, or how to invest at step 4 or 5? Send a message and we’ll look together.</p>
+      <a class="btn btn-wa" data-wa="Hi Teck Meng, I tried your 3 Payday Numbers and would like help with how to split my salary.">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.9 3 3 6.6 3 11.2c0 2.4 1.1 4.6 2.9 6.1L5 21l4.1-1.8c.9.2 1.9.4 2.9.4 5.1 0 9-3.6 9-8.2S17.1 3 12 3z"/></svg>
+        WhatsApp Teck Meng
+      </a>
+      <p class="c-num"><a href="tel:+60127763898">012-776 3898</a> · You send the message yourself after tapping</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>This page is for education only and is not investment, tax or financial advice. Results are simple estimates: debt payoff months exclude interest, and PRS relief only helps people who pay tax. Investing carries risk and you may lose capital. Read the Product Disclosure Sheet (PDS) before investing.</p>
+  </div>
+</footer>
+
+<script src="site.js?v=20261211b"></script>
+<script>
+{
+  const KEY = "iwm-payday-3";
+  const STARTER = 1000, PRS_MONTH = 250;
+  const $ = (id) => document.getElementById(id);
+  const val = (id) => Math.max(0, Number(String($(id).value).replace(/[^\d.]/g, "")) || 0);
+  const rm = (n) => "RM" + Math.round(n).toLocaleString("en-MY");
+  const set = (k, v, html) => { for (const el of document.querySelectorAll('[data-v="' + k + '"]')) el[html ? "innerHTML" : "textContent"] = v; };
+  const months = (gap, per) => (per > 0 ? Math.max(1, Math.ceil(gap / per)) : null);
+  const mo = (n) => (n == null ? "—" : n + (n === 1 ? " month" : " months"));
+  let job = 6;
+
+  // 未来的你：剩下的一半，但最少是实拿的 10%（剩下的不够就全部）
+  const futureOf = (pay, need) => {
+    const left = Math.max(0, pay - need);
+    return Math.min(left, Math.max(left / 2, pay * 0.1));
+  };
+
+  const TIPS = {
+    n1: "Your biggest item is housing. Next time you move, keep rent within 30% of take-home; sharing or living near work saves on transport too.",
+    n2: "Your biggest item is food. Pack meals a few days a week and keep eating out for weekends; that often saves a few hundred a month.",
+    n3: "Your biggest item is transport. Car loan, petrol and parking together should stay within 20% of take-home. Do the sums before your next car.",
+    n4: "Your biggest item is bills, instalments and family. Review subscriptions and instalments one by one, and set a fixed amount for family."
+  };
+
+  const run = () => {
+    const pay = val("pay");
+    const need = ["n1", "n2", "n3", "n4"].reduce((s, id) => s + val(id), 0);
+    const fut = futureOf(pay, need);
+    const now = Math.max(0, pay - need - fut);
+    const pct = (n) => (pay ? Math.round(n / pay * 100) : 0);
+
+    set("need", rm(need)); set("fut", rm(fut)); set("now", rm(now));
+    for (const [id, n] of [["bN", need], ["bF", fut], ["bW", now]]) {
+      const p = pay ? Math.min(n, pay) / pay * 100 : 0;
+      $(id).style.flexGrow = p; $(id).textContent = p >= 9 ? Math.round(p) + "%" : "";
+    }
+    set("futNote", fut >= pay * 0.1 - 0.5
+      ? "Move it to a separate account on payday and pretend it isn’t there."
+      : "Still under 10% of your pay. Start with this and look for ways to bring must-pay money down.");
+
+    // 必须钱占实拿多少
+    const np = pct(need), check = $("check");
+    const biggest = ["n1", "n2", "n3", "n4"].sort((a, b) => val(b) - val(a))[0];
+    set("needPct", pay ? np + "%" : "—");
+    if (!pay) { check.className = "check mid"; set("checkTitle", "Enter your take-home pay first"); set("checkTip", ""); }
+    else if (need >= pay) { check.className = "check bad"; set("checkTitle", "Must-pay money is more than your salary"); set("checkTip", "You’re losing money every month. Find items to cut, or look for extra income. " + TIPS[biggest]); }
+    else if (np > 70) { check.className = "check bad"; set("checkTitle", "Must-pay money is too heavy (over 70%)"); set("checkTip", "Saving will be tough, so cut must-pay money first. " + TIPS[biggest]); }
+    else if (np > 50) { check.className = "check mid"; set("checkTitle", "Must-pay money is on the high side (50–70%)"); set("checkTip", "You can still save, but trimming a little will make it much easier. " + TIPS[biggest]); }
+    else { check.className = "check ok"; set("checkTitle", "Healthy (50% or less)"); set("checkTip", "Must-pay money is well controlled, so “Future You” can get more."); }
+
+    // 钱的阶梯
+    const saved = val("saved"), debt = val("debt");
+    const target = need * job;
+    set("months", job); set("target", rm(target));
+    let step = saved < STARTER ? 1 : debt > 0 ? 2 : saved < target ? 3 : 4;
+    const F = "<b>" + rm(fut) + "</b>";
+    set("act1", "This month, put your “Future You” " + F + " all into your emergency fund. In about <b>" + mo(months(STARTER - saved, fut)) + "</b> you’ll have RM1,000.", true);
+    set("act2", "Pause the fund at RM1,000. Keep paying the minimums (counted in must-pay money) and put your “Future You” " + F + " all toward the debt of " + rm(debt) + ", and in about <b>" + mo(months(debt, fut)) + "</b> it’s cleared.", true);
+    set("act3", "Keep putting your “Future You” " + F + " into the emergency fund. Still needed: " + rm(Math.max(0, target - saved)) + ", and in about <b>" + mo(months(target - saved, fut)) + "</b> it’s full.", true);
+    const prs = Math.min(PRS_MONTH, fut), rest = Math.max(0, fut - prs);
+    set("act4", "Emergency fund full! Each month put <b>" + rm(prs) + "</b> into PRS" + (prs < PRS_MONTH ? " (under RM250 for now; add more when you can)" : ", which is RM3,000 a year") + ".", true);
+    set("act5", rest > 0 ? "Put the remaining <b>" + rm(rest) + "</b> into long-term investments every month." : "Once “Future You” is above RM250, the extra goes here.", true);
+    if (fut <= 0) for (const k of ["act1", "act2", "act3", "act4", "act5"]) set(k, "Nothing is left after must-pay money, so “Future You” is RM0. Go back up and bring must-pay money down first.");
+    for (const el of document.querySelectorAll(".rung")) {
+      const r = Number(el.dataset.r);
+      el.classList.toggle("done", r < step || (r === 2 && debt === 0 && step > 2));
+      el.classList.toggle("here", r === step || (step === 4 && r === 5));
+    }
+
+    // 加薪：一半给未来的你
+    const rise = val("rise"), futNew = fut + rise / 2;
+    set("futNow", rm(fut)); set("rateNow", "Share of pay: " + pct(fut) + "%");
+    set("futNew", rm(futNew)); set("rateNew", "Share of pay: " + (pay + rise ? Math.round(futNew / (pay + rise) * 100) : 0) + "%");
+    set("riseNote", "Raise of " + rm(rise) + ": " + rm(rise / 2) + " more saved, " + rm(rise / 2) + " more to spend.");
+  };
+
+  const fields = [...document.querySelectorAll("[data-f]")];
+  const save = () => localStorage.setItem(KEY, JSON.stringify({ job, f: Object.fromEntries(fields.map((i) => [i.id, i.value])) }));
+  const saved = JSON.parse(localStorage.getItem(KEY) || "null");
+  if (saved) { job = saved.job || 6; for (const i of fields) if (saved.f && saved.f[i.id] != null) i.value = saved.f[i.id]; }
+
+  for (const b of document.querySelectorAll("[data-job]")) {
+    b.setAttribute("aria-pressed", Number(b.dataset.job) === job);
+    b.addEventListener("click", () => {
+      job = Number(b.dataset.job);
+      for (const x of document.querySelectorAll("[data-job]")) x.setAttribute("aria-pressed", x === b);
+      run(); save();
+    });
+  }
+  for (const i of fields) {
+    i.addEventListener("input", () => { run(); save(); });
+    i.addEventListener("focus", () => i.select());
+    i.addEventListener("blur", () => { const n = Number(String(i.value).replace(/[^\d.]/g, "")) || 0; i.value = n.toLocaleString("en-MY"); save(); });
+  }
+  run();
+}
+</script>
+</body>
+</html>

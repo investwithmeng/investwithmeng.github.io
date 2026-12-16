@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tax Calculator 2026 · Invest with Meng</title>
+<meta name="claude:search" content="A Chinese-language Malaysian income tax calculator for year of assessment 2026. Visitors enter monthly salary, bonus and the reliefs they can claim (EPF, SOCSO, PRS, SSPN, insurance, lifestyle, sports, travel, family), and see total reliefs, chargeable income, tax bracket, tax payable after rebate, and how much the reliefs saved. Includes a year-end countdown and a WhatsApp button.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Enter your salary and reliefs to see your tax bracket, tax payable and tax saved.">
+<meta property="og:title" content="2026 Tax Calculator: How Much Tax Will You Pay?">
+<meta property="og:description" content="Enter your salary and reliefs to see your tax bracket, tax payable and savings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;700;800;900&family=Noto+Sans+SC:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="../style.css?v=20261216">
+<style>
+.clock{display:flex;gap:16px;align-items:center;background:var(--claret);color:var(--on-claret);border-radius:18px;padding:18px 20px;margin-top:24px}
+.clock .d{font-size:44px;font-weight:900;line-height:1;min-width:72px;text-align:center}
+.clock .d small{display:block;font-size:13px;font-weight:700;opacity:.8;margin-top:4px}
+.clock p{margin:0;font-size:16px;line-height:1.5}
+
+.pay{background:var(--solid);color:var(--on-solid);border-radius:20px;padding:22px;display:grid;gap:14px}
+[hidden]{display:none!important}
+.rows dt small{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+select{width:100%;font:inherit;font-size:15px;padding:8px 10px;margin-top:8px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.pay label,.item label{display:block;font-weight:800;font-size:16px;margin-bottom:6px}
+.money{display:flex;align-items:center;gap:8px;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:0 14px}
+.money:focus-within{border-color:var(--claret)}
+.money span{font-weight:900;color:var(--muted)}
+.money input{flex:1;border:0;background:transparent;color:var(--ink);font:900 20px/1.3 "Libre Franklin",system-ui,sans-serif;padding:11px 0;width:100%;font-variant-numeric:tabular-nums}
+.money input:focus{outline:none}
+.pay .money input{font-size:clamp(24px,6vw,30px)}
+.who{border:0;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.who legend{font-weight:800;font-size:16px;margin-bottom:6px;padding:0}
+.who label{display:flex;align-items:center;justify-content:center;gap:8px;margin:0;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.who label:has(input:checked){border-color:var(--claret);background:var(--claret);color:var(--on-claret)}
+.who input{accent-color:var(--solid)}
+.pay small{display:block;font-size:13px;line-height:1.5;opacity:.85;margin-top:6px}
+.tick{display:flex;gap:10px;align-items:flex-start;font-weight:700;font-size:15px;cursor:pointer}
+.tick input{width:22px;height:22px;flex:none;accent-color:var(--claret)}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(20px,4vw,40px);align-items:start}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+
+details{background:var(--paper);border:1px solid var(--line);border-radius:16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:900;font-size:19px;padding:18px 20px}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px;padding:0 20px 22px}
+@media(max-width:560px){.items{grid-template-columns:1fr}}
+.item small{display:block;font-size:13px;color:var(--muted);line-height:1.5;margin-top:5px}
+.item .cap{color:var(--claret);font-weight:800}
+.item.full{grid-column:1/-1}
+
+.side{position:sticky;top:calc(var(--head-h) + 16px);display:grid;gap:14px}
+@media(max-width:900px){.side{position:static}}
+.result{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.big{background:var(--solid);color:var(--on-solid);padding:20px 22px}
+.big small{display:block;font-size:15px;opacity:.85}
+.big output{display:block;font:900 clamp(42px,11vw,56px)/1.1 "Libre Franklin",system-ui,sans-serif;font-variant-numeric:tabular-nums;margin:2px 0}
+.big p{margin:0;font-size:15px;opacity:.9}
+.rows{padding:6px 22px 16px;margin:0}
+.rows div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.rows div:last-child{border:0}
+.rows dt{color:var(--muted)}
+.rows dd{margin:0;font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rows .save dt{color:var(--ink);font-weight:800}
+.rows .save dd{color:var(--claret);font-size:22px}
+
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{padding:11px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:14px;color:var(--muted);font-weight:700}
+.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.on td{background:var(--teal-bg);font-weight:900}
+tfoot td{font-weight:900;border-bottom:0}
+
+.dock{display:none}
+@media(max-width:900px){
+  .dock{display:flex;justify-content:space-between;gap:12px;position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--solid);color:var(--on-solid);padding:10px 18px calc(10px + env(safe-area-inset-bottom));font-size:13px;text-decoration:none}
+  .dock b{display:block;font:900 20px/1.2 "Libre Franklin",system-ui,sans-serif}
+  body{padding-bottom:72px}
+}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="index.html"><img class="mark" src="../avatar.jpg" alt=""><span><b>Invest with Meng</b><small>Teck Meng · Let’s talk money</small></span></a>
+    <nav class="nav" aria-label="Main pages"><a class="lang" href="../tax.html" lang="zh-Hans" hreflang="zh-Hans">中文</a><a href="index.html">Home</a></nav>
+    <a class="head-wa" data-wa="Hi Teck Meng, I used the tax calculator on your website and would like to know more." aria-label="WhatsApp Teck Meng">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.9 3 3 6.6 3 11.2c0 2.4 1.1 4.6 2.9 6.1L5 21l4.1-1.8c.9.2 1.9.4 2.9.4 5.1 0 9-3.6 9-8.2S17.1 3 12 3z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <header class="band page-hero">
+    <div>
+      <span class="tag">Tax Calculator · YA2026</span>
+      <h1>How much tax this year?<br>How much do reliefs <span class="key">save you</span>?</h1>
+      <p class="lede">Enter your salary and the reliefs you have to see your tax bracket, tax payable and savings.</p>
+      <div class="clock" id="tx-clock">
+        <div class="d num"><span data-days>—</span><small>days</small></div>
+        <p><b>Reliefs count what you paid this year</b><br>Payments after 31 December count next year.</p>
+      </div>
+    </div>
+
+    <form class="pay" id="tx-pay" onsubmit="return false">
+      <fieldset class="who">
+        <legend>Which are you?</legend>
+        <label><input type="radio" name="who" id="tx-employee" checked>Employee</label>
+        <label><input type="radio" name="who" id="tx-free">Self-employed</label>
+      </fieldset>
+      <p id="tx-wholine" style="margin:0;font-size:14px;opacity:.85"></p>
+      <div>
+        <label for="tx-month" id="tx-monthlab">Monthly salary (before EPF)</label>
+        <div class="money"><span>RM</span><input id="tx-month" type="number" inputmode="decimal" min="0" value="5000"></div>
+      </div>
+      <div>
+        <label for="tx-bonus" id="tx-bonuslab">Bonus / other income this year</label>
+        <div class="money"><span>RM</span><input id="tx-bonus" type="number" inputmode="decimal" min="0" value="0"></div>
+      </div>
+      <div id="tx-epfbox" hidden>
+        <label for="tx-epf">Own EPF contributions (full year, blank if none)</label>
+        <div class="money"><span>RM</span><input id="tx-epf" type="number" inputmode="decimal" min="0"></div>
+        <small>Maximum RM4,000 here. Put any extra under “Life insurance / voluntary EPF” below (max RM3,000).</small>
+      </div>
+    </form>
+  </header>
+
+  <section class="band layout">
+    <form id="tx-form" onsubmit="return false">
+      <h2>Which reliefs do you have?</h2>
+      <p class="lede" style="margin-bottom:18px">Enter what you actually paid this year; amounts above the limit are ignored. Leave blank if none.</p>
+
+      <details open>
+        <summary>Most common at year end</summary>
+        <div class="items">
+          <div class="item"><label for="tx-prs">PRS / Deferred Annuity</label><div class="money"><span>RM</span><input id="tx-prs" type="number" inputmode="decimal" min="0" data-cap="3000" data-name="PRS / Deferred Annuity"></div><small><span class="cap">Up to RM3,000</span> · PRS must be an SC-approved scheme</small></div>
+          <div class="item"><label for="tx-sspn">SSPN net savings</label><div class="money"><span>RM</span><input id="tx-sspn" type="number" inputmode="decimal" min="0" data-cap="8000" data-name="SSPN net savings"></div><small><span class="cap">Up to RM8,000</span> · Deposits minus withdrawals this year</small></div>
+          <div class="item"><label for="tx-med">Medical / education insurance</label><div class="money"><span>RM</span><input id="tx-med" type="number" inputmode="decimal" min="0" data-cap="4000" data-name="Medical / education insurance"></div><small><span class="cap">Up to RM4,000</span> · Self, spouse or child</small></div>
+          <div class="item"><label for="tx-life">Life insurance / additional voluntary EPF</label><div class="money"><span>RM</span><input id="tx-life" type="number" inputmode="decimal" min="0" data-cap="3000" data-name="Life insurance / voluntary EPF"></div><small><span class="cap">Up to RM3,000</span></small></div>
+          <div class="item"><label for="tx-style">Lifestyle</label><div class="money"><span>RM</span><input id="tx-style" type="number" inputmode="decimal" min="0" data-cap="2500" data-name="Lifestyle"></div><small><span class="cap">Up to RM2,500</span> · Phone, computer, internet, books, courses</small></div>
+          <div class="item"><label for="tx-sport">Sports</label><div class="money"><span>RM</span><input id="tx-sport" type="number" inputmode="decimal" min="0" data-cap="1000" data-name="Sports"></div><small><span class="cap">Up to RM1,000</span> · Equipment, venue, gym (separate)</small></div>
+          <div class="item"><label for="tx-travel">Local tourism tickets</label><div class="money"><span>RM</span><input id="tx-travel" type="number" inputmode="decimal" min="0" data-cap="1000" data-name="Local tourism tickets"></div><small><span class="cap">Up to RM1,000</span> · Theme parks, national parks, museums etc.</small></div>
+        </div>
+      </details>
+
+      <details>
+        <summary>Family</summary>
+        <div class="items">
+          <div class="item full"><label class="tick"><input type="checkbox" id="tx-spouse"><span>Spouse with no income (RM4,000 relief)</span></label></div>
+          <div class="item"><label for="tx-kids">Children under 18 (how many)</label><div class="money"><input id="tx-kids" type="number" inputmode="numeric" min="0" max="20" step="1"></div><small>RM2,000 each. Only one spouse may claim</small></div>
+          <div class="item"><label for="tx-uni">Children 18+ in diploma / degree (how many)</label><div class="money"><input id="tx-uni" type="number" inputmode="numeric" min="0" max="20" step="1"></div><small>RM8,000 each. LHDN conditions apply</small></div>
+          <div class="item"><label for="tx-care">Childcare / kindergarten fees</label><div class="money"><span>RM</span><input id="tx-care" type="number" inputmode="decimal" min="0" data-cap="3000" data-name="Childcare / kindergarten"></div><small><span class="cap">Up to RM3,000</span> · Age 12 and below, registered centres</small></div>
+          <div class="item"><label for="tx-parent">Medical costs for parents / grandparents</label><div class="money"><span>RM</span><input id="tx-parent" type="number" inputmode="decimal" min="0" data-cap="8000" data-name="Parents / grandparents medical"></div><small><span class="cap">Up to RM8,000</span> · Check-ups and vaccines capped at RM1,000</small></div>
+        </div>
+      </details>
+
+      <details>
+        <summary>Others</summary>
+        <div class="items">
+          <div class="item"><label for="tx-ill">Serious illness / fertility / check-up medical costs</label><div class="money"><span>RM</span><input id="tx-ill" type="number" inputmode="decimal" min="0" data-cap="10000" data-name="Medical expenses"></div><small><span class="cap">Up to RM10,000</span> · Check-up, dental, vaccine each capped at RM1,000</small></div>
+          <div class="item"><label for="tx-edu">Own further education fees</label><div class="money"><span>RM</span><input id="tx-edu" type="number" inputmode="decimal" min="0" data-cap="7000" data-name="Education fees"></div><small><span class="cap">Up to RM7,000</span> · Approved courses</small></div>
+          <div class="item"><label for="tx-home">Interest on first home loan</label><div class="money"><span>RM</span><input id="tx-home" type="number" inputmode="decimal" min="0" data-cap="7000" data-name="First home loan interest"></div><select id="tx-price" aria-label="House price"><option value="7000">Up to RM500k (max RM7,000)</option><option value="5000">RM500k–750k (max RM5,000)</option><option value="0">Above RM750k (not claimable)</option></select><small>First owner-occupied home, SPA signed 2025–2027</small></div>
+          <div class="item"><label for="tx-ev">EV charger / food waste grinder etc.</label><div class="money"><span>RM</span><input id="tx-ev" type="number" inputmode="decimal" min="0" data-cap="2500" data-name="Charger / grinder"></div><small><span class="cap">Up to RM2,500</span></small></div>
+          <div class="item"><label for="tx-zakat">Zakat / Fitrah</label><div class="money"><span>RM</span><input id="tx-zakat" type="number" inputmode="decimal" min="0"></div><small>Deducted straight from tax, up to the tax payable</small></div>
+          <div class="item"><label for="tx-pcb" id="tx-pcblab">PCB already deducted (full year)</label><div class="money"><span>RM</span><input id="tx-pcb" type="number" inputmode="decimal" min="0"></div><small>Fill in to see whether you owe more or get a refund</small></div>
+        </div>
+      </details>
+    </form>
+
+    <aside class="side" id="tx-result">
+      <div class="result">
+        <div class="big" aria-live="polite">
+          <small>Estimated tax for the year</small>
+          <output id="tx-tax">RM0</output>
+          <p id="tx-pcbline"></p>
+        </div>
+        <dl class="rows">
+          <div><dt>Annual income</dt><dd id="tx-income"></dd></div>
+          <div><dt>Total relief</dt><dd id="tx-relief"></dd></div>
+          <div><dt>Chargeable income</dt><dd id="tx-ci"></dd></div>
+          <div><dt>Tax bracket (top rate)</dt><dd id="tx-rate"></dd></div>
+          <div class="save"><dt>Reliefs saved you<small>Compared with only the RM9,000 personal relief</small></dt><dd id="tx-saved"></dd></div>
+        </dl>
+      </div>
+      <p class="note" id="tx-tip" style="margin:0"></p>
+    </aside>
+  </section>
+
+  <section class="band cols">
+    <div>
+      <h2>What was claimed, and how much</h2>
+      <table>
+        <thead><tr><th>Item</th><th class="n">Relief</th></tr></thead>
+        <tbody id="tx-list"></tbody>
+        <tfoot><tr><td>Total</td><td class="n" id="tx-total"></td></tr></tfoot>
+      </table>
+    </div>
+    <div>
+      <h2>Your tax bracket</h2>
+      <table>
+        <thead><tr><th>Chargeable income</th><th class="n">Rate</th></tr></thead>
+        <tbody id="tx-bands"></tbody>
+      </table>
+      <p class="note" style="margin-top:16px">Tax is calculated in tiers: only the part above each tier is taxed at the higher rate. <b>Relief is not the same as money saved</b>; how much you save depends on your tax rate.</p>
+    </div>
+  </section>
+</div>
+
+<section class="band contact-band">
+  <div class="wrap">
+    <div class="contact">
+      <div class="c-top"><img src="../avatar.jpg" alt="Teck Meng"><div><b>Teck Meng · Invest with Meng</b><span>Unit Trust Consultant</span></div></div>
+      <p class="say">Not sure which reliefs apply to you? Send a message and we’ll work it out.</p>
+      <a class="btn btn-wa" data-wa="Hi Teck Meng, about tax relief. I used your calculator and would like to know more.">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.9 3 3 6.6 3 11.2c0 2.4 1.1 4.6 2.9 6.1L5 21l4.1-1.8c.9.2 1.9.4 2.9.4 5.1 0 9-3.6 9-8.2S17.1 3 12 3z"/></svg>
+        WhatsApp Teck Meng
+      </a>
+      <p class="c-num"><a href="tel:+60127763898">012-776 3898</a> · You send the message yourself after tapping</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<a class="dock" href="#tx-result"><span>Tax payable<b id="tx-dtax">RM0</b></span><span style="text-align:right">Saved<b id="tx-dsave">RM0</b></span></a>
+
+<footer>
+  <div class="wrap">
+    <p>This page is an estimate for YA2026, assuming you are a Malaysian tax resident, assessed separately, with all salary taxable. It excludes disability, alimony, breastfeeding equipment, donations and other items. LHDN’s assessment applies, and this page is not tax or financial advice. Your figures are calculated only in your browser and are not sent anywhere. Information compiled in December 2026.</p>
+    <div class="src"><a href="https://www.hasil.gov.my/en/individu/pelepasan-cukai/" target="_blank" rel="noopener">LHDN reliefs</a><a href="https://www.hasil.gov.my/en/individu/kadar-cukai/" target="_blank" rel="noopener">LHDN tax rates</a><a href="https://www.instagram.com/investwithmeng/" target="_blank" rel="noopener">Instagram</a></div>
+  </div>
+</footer>
+
+<script src="site.js?v=20261211b"></script>
+<script>
+(function () {
+  // YA2026 居民个人所得税率： [这一级的上限, 税率]
+  const BANDS = [[5000,0],[20000,.01],[35000,.03],[50000,.06],[70000,.11],[100000,.19],[400000,.25],[600000,.26],[2000000,.28],[Infinity,.30]];
+  const $ = (id) => document.getElementById(id);
+  const num = (id) => Math.max(0, Number($(id).value) || 0);
+  const fmt = (n) => "RM" + Math.round(n).toLocaleString("en-MY");
+  const gross = (ci) => { let t = 0, prev = 0; for (const [cap, r] of BANDS) { if (ci <= prev) break; t += (Math.min(ci, cap) - prev) * r; prev = cap; } return t; };
+  const bandOf = (ci) => BANDS.findIndex(([cap]) => ci <= cap);
+  // 应纳税收入不超过 RM35,000：回扣 RM400，配偶无收入再加 RM400
+  const after = (ci, spouse) => Math.max(0, gross(ci) - (ci <= 35000 ? (spouse ? 800 : 400) : 0));
+
+  function reliefs(income) {
+    const list = [["Personal relief", 9000]];
+    if ($("tx-employee").checked) {
+      const m = num("tx-month");
+      list.push(["EPF (11% of salary, estimated)", Math.min(income * 0.11, 4000)]);
+      list.push(["SOCSO + EIS (estimated)", Math.min(Math.min(m, 6000) * 0.007 * 12, 350)]);
+    }
+    else list.push(["Own EPF contributions", Math.min(num("tx-epf"), 4000)]);
+    if ($("tx-spouse").checked) list.push(["Spouse", 4000]);
+    const kids = Math.floor(num("tx-kids")), uni = Math.floor(num("tx-uni"));
+    if (kids) list.push(["Children under 18 × " + kids, kids * 2000]);
+    if (uni) list.push(["Children in tertiary study × " + uni, uni * 8000]);
+    for (const el of document.querySelectorAll("[data-cap]")) {
+      const v = Math.min(num(el.id), Number(el.dataset.cap));
+      if (v) list.push([el.dataset.name, v]);
+    }
+    return list.filter(([, v]) => v > 0);
+  }
+
+  function run() {
+    const emp = $("tx-employee").checked;
+    $("tx-epfbox").hidden = emp;
+    $("tx-wholine").textContent = emp ? "EPF and SOCSO are estimated from your salary." : "EPF and SOCSO are not deducted automatically.";
+    $("tx-monthlab").textContent = emp ? "Monthly salary (before EPF)" : "Average monthly income (after business costs)";
+    $("tx-bonuslab").textContent = emp ? "Bonus / other income this year" : "Other income this year";
+    $("tx-pcblab").textContent = emp ? "PCB already deducted (full year)" : "CP500 instalments paid this year";
+    $("tx-home").dataset.cap = $("tx-price").value;
+    const income = num("tx-month") * 12 + num("tx-bonus");
+    const spouse = $("tx-spouse").checked;
+    const list = reliefs(income);
+    const total = list.reduce((s, [, v]) => s + v, 0);
+    const ci = Math.max(0, income - total);
+    const before = after(ci, spouse);
+    const tax = Math.max(0, before - num("tx-zakat"));
+    const base = after(Math.max(0, income - 9000), false);
+    const saved = Math.max(0, base - before);
+    const i = bandOf(ci);
+
+    $("tx-tax").textContent = $("tx-dtax").textContent = fmt(tax);
+    $("tx-income").textContent = fmt(income);
+    $("tx-relief").textContent = fmt(total);
+    $("tx-ci").textContent = fmt(ci);
+    $("tx-rate").textContent = Math.round(BANDS[i][1] * 100) + "%";
+    $("tx-saved").textContent = $("tx-dsave").textContent = fmt(saved);
+    $("tx-total").textContent = fmt(total);
+
+    const pcb = $("tx-pcb").value;
+    const diff = Math.round(tax - num("tx-pcb"));
+    $("tx-pcbline").textContent = pcb === "" ? "Monthly average: about " + fmt(tax / 12)
+      : diff > 0 ? "After tax already paid, you still owe about " + fmt(diff)
+      : diff < 0 ? "After tax already paid, you may get back about " + fmt(-diff)
+      : "Tax already paid covers it exactly";
+
+    const prsRoom = 3000 - Math.min(num("tx-prs"), 3000);
+    const more = before - after(Math.max(0, ci - prsRoom), spouse);
+    $("tx-tip").textContent = tax === 0 ? "With these figures you pay no tax, so more reliefs won’t save anything."
+      : prsRoom > 0 && more >= 1 ? "PRS room left: " + fmt(prsRoom) + " ; using it all saves about another " + fmt(more) + ". PRS is retirement savings with withdrawal limits, and investments go up and down."
+      : "Relief is an amount taken off your income; the tax you save depends on your tax rate.";
+
+    $("tx-list").replaceChildren(...list.map(([name, v]) => {
+      const tr = document.createElement("tr");
+      for (const [text, cls] of [[name, ""], [fmt(v), "n"]]) { const td = document.createElement("td"); td.textContent = text; td.className = cls; tr.append(td); }
+      return tr;
+    }));
+    $("tx-bands").replaceChildren(...BANDS.map(([cap, r], k) => {
+      const low = k ? BANDS[k - 1][0] + 1 : 0;
+      const tr = document.createElement("tr");
+      if (k === i) { tr.className = "on"; tr.setAttribute("aria-current", "true"); }
+      const label = cap === Infinity ? fmt(low) + " and above" : fmt(low) + " – " + fmt(cap);
+      for (const [text, cls] of [[label + (k === i ? "  ← You" : ""), ""], [Math.round(r * 100) + "%", "n"]]) { const td = document.createElement("td"); td.textContent = text; td.className = cls; tr.append(td); }
+      return tr;
+    }));
+  }
+
+  for (const id of ["tx-pay", "tx-form"]) { $(id).addEventListener("input", run); $(id).addEventListener("change", run); }
+  // 倒数只在 2026 年显示
+  if (new Date().getFullYear() !== 2026) $("tx-clock").hidden = true;
+  run();
+})();
+</script>
+</body>
+</html>
