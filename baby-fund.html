@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RM250 a Month Towards Your Child’s RM1 Million · Invest with Meng</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Enter a birth gift, red packets and monthly savings to see what your child could have at 18 and 40.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;700;800;900&family=Noto+Sans+SC:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="../style.css?v=20261216">
+<style>
+.form{background:var(--solid);color:var(--on-solid);border-radius:18px;padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form label,.form .grp{display:block}
+.form .full{grid-column:1/-1}
+.form small{display:block;font-size:14px;font-weight:700;margin-bottom:6px;line-height:1.4}
+.money{display:flex;align-items:center;gap:8px;background:var(--paper);color:var(--ink);border-radius:12px;padding:2px 14px}
+.money span{font-weight:900;color:var(--teal)}
+.money input{flex:1;border:0;background:transparent;color:var(--ink);font:900 20px/1.3 "Libre Franklin",system-ui,sans-serif;padding:10px 0;width:100%}
+.money input:focus{outline:none}
+.money:focus-within{outline:3px solid var(--on-solid);outline-offset:2px}
+.seg{display:flex;border-radius:12px;padding:3px;gap:2px;background:var(--paper)}
+.seg button{flex:1;font:inherit;font-weight:800;font-size:15px;border:0;background:transparent;color:var(--ink);border-radius:9px;cursor:pointer;min-height:44px}
+.seg button[aria-pressed=true]{background:var(--solid);color:var(--on-solid)}
+.fine{font-size:13px;opacity:.85;margin:0}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.r{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px;border-top:6px solid var(--neutral)}
+.r.have{border-top-color:var(--teal)}.r.gap{border-top-color:var(--claret)}
+.r small{display:block;color:var(--muted);font-size:14px;font-weight:700}
+.r b{display:block;font:900 clamp(28px,4vw,36px)/1.2 "Libre Franklin",system-ui,sans-serif;font-variant-numeric:tabular-nums;margin:4px 0}
+.r.gap b{color:var(--claret)}
+.r span{display:block;font-size:15px;color:var(--muted);line-height:1.5}
+.big{background:var(--solid);color:var(--on-solid);border-radius:18px;padding:24px;text-align:center;margin-top:14px}
+.big b{display:block;font:900 clamp(40px,9vw,60px)/1.15 "Libre Franklin",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.big p{margin:0}
+.late{margin-top:14px}
+@media(max-width:760px){.res{grid-template-columns:1fr}}
+@media(max-width:480px){.form{grid-template-columns:1fr}}
+
+.r.gain{border-top-color:var(--claret)}.r.gain b{color:var(--claret)}
+.big{margin:0 0 14px}
+.bars{display:flex;align-items:flex-end;gap:2px;height:240px;border-bottom:1px solid var(--line)}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.bar i{display:block;background:var(--claret)}
+.bar u{display:block;background:var(--teal)}
+.bar.at i,.bar.at u{outline:2px solid var(--ink)}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-weight:700}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;font-weight:700;margin:0 0 10px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;background:var(--teal)}
+.legend span+span::before{background:var(--claret)}
+.sum{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);font-variant-numeric:tabular-nums}
+.sum th,.sum td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.sum th{font-size:14px;color:var(--muted)}
+.sum th:first-child,.sum td:first-child{text-align:left}
+h3{margin:28px 0 10px}
+.goal{background:var(--paper);border:2px solid var(--claret);border-radius:18px;padding:20px 22px;margin-top:14px}
+.goal h3{margin:0 0 6px}
+.goal .when{font-size:clamp(22px,4vw,30px);font-weight:900;line-height:1.35;margin:0 0 12px}
+.track{height:14px;border-radius:99px;background:var(--teal-bg);overflow:hidden}
+.track i{display:block;height:100%;background:var(--claret)}
+.pct{font-size:14px;color:var(--muted);font-weight:700;margin:6px 0 12px}
+.goal #need{margin:0}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="index.html"><img class="mark" src="../avatar.jpg" alt=""><span><b>Invest with Meng</b><small>Teck Meng · Let’s talk money</small></span></a>
+    <nav class="nav" aria-label="Main pages"><a class="lang" href="../baby-fund.html" lang="zh-Hans" hreflang="zh-Hans">中文</a><a href="index.html">Home</a></nav>
+    <a class="head-wa" data-wa="Hi Teck Meng, I used the child savings calculator and would like you to take a look." aria-label="WhatsApp Teck Meng">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.9 3 3 6.6 3 11.2c0 2.4 1.1 4.6 2.9 6.1L5 21l4.1-1.8c.9.2 1.9.4 2.9.4 5.1 0 9-3.6 9-8.2S17.1 3 12 3z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <header class="band page-hero">
+    <div>
+      <span class="tag">Child Savings</span>
+      <h1><span style="white-space:nowrap">RM<span id="hm">250</span></span> a month,<br>towards your child’s <span class="key">RM1 million</span></h1>
+      <p class="lede">Start at birth: gift money, birthday money, red packets and a little every month. Enter your numbers to see at what age it reaches RM1 million.</p>
+    </div>
+
+    <form class="form" onsubmit="return false">
+      <label><small>Birth gift (once)</small><span class="money"><span>RM</span><input id="birth" data-f inputmode="numeric" value="1,000"></span></label>
+      <label><small>Saved monthly</small><span class="money"><span>RM</span><input id="monthly" data-f inputmode="numeric" value="250"></span></label>
+      <label><small>Each birthday</small><span class="money"><span>RM</span><input id="bday" data-f inputmode="numeric" value="500"></span></label>
+      <label><small>CNY red packets a year</small><span class="money"><span>RM</span><input id="cny" data-f inputmode="numeric" value="500"></span></label>
+      <label><small>Save until age</small><span class="money"><input id="age1" data-f inputmode="numeric" value="18"></span></label>
+      <label><small>Then look at age</small><span class="money"><input id="age2" data-f inputmode="numeric" value="40"></span></label>
+      <label class="full"><small>Monthly savings after that (no birthday or red packets)</small><span class="money"><span>RM</span><input id="monthly2" data-f inputmode="numeric" value="250"></span></label>
+      <div class="grp full"><small id="retL">Assumed yearly return (reinvested)</small>
+        <div class="seg" role="group" aria-labelledby="retL" data-seg><button type="button" data-v="0">None</button><button type="button" data-v="4">4%</button><button type="button" data-v="6">6%</button><button type="button" data-v="8">8%</button></div></div>
+      <p class="fine full">An example is filled in; replace it with your numbers. They stay on this phone / computer. Returns are assumed, not guaranteed.</p>
+    </form>
+  </header>
+
+  <section class="band" aria-live="polite">
+    <h2 id="t1"></h2>
+    <p id="warn" class="note" hidden></p>
+    <div id="out">
+      <div class="big"><p id="bigLabel"></p><b id="total1"></b><p id="bigNote"></p></div>
+      <div class="res">
+        <div class="r have"><small>What you put in</small><b id="cap1"></b><span id="capNote"></span></div>
+        <div class="r gain"><small>Growth</small><b id="gain1"></b><span id="gainNote"></span></div>
+        <div class="r"><small id="t2L"></small><b id="total2"></b><span id="note2"></span></div>
+      </div>
+
+      <div class="goal">
+        <h3>When does it reach RM1 million?</h3>
+        <p class="when" id="when"></p>
+        <div class="track"><i id="pfill"></i></div>
+        <p class="pct" id="pct"></p>
+        <p id="need"></p>
+      </div>
+
+      <h3>Year by year</h3>
+      <div class="legend"><span>Put in</span><span>Growth</span></div>
+      <div class="bars" id="bars" role="img" aria-label="Money put in and growth, year by year"></div>
+      <div class="axis"><span>Birth</span><span id="axisEnd"></span></div>
+
+      <h3>At different ages</h3>
+      <table class="sum"><thead><tr><th>Age</th><th>Put in</th><th>Growth</th><th>Total</th></tr></thead><tbody id="rows"></tbody></table>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="note"><b>How this is calculated:</b> the birth gift goes in at birth, monthly savings at each month end, birthday money and red packets at each year end; returns compound yearly. Price rises, fees and tax are not included.</div>
+  </section>
+</div>
+
+<section class="band contact-band">
+  <div class="wrap">
+    <div class="contact">
+      <div class="c-top"><img src="../avatar.jpg" alt="Teck Meng"><div><b>Teck Meng · Invest with Meng</b><span>Unit Trust Consultant</span></div></div>
+      <p class="say">Want to start saving for your child but not sure where? Send a message and we’ll look together.</p>
+      <a class="btn btn-wa" data-wa="Hi Teck Meng, I used the child savings calculator and would like you to take a look.">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.9 3 3 6.6 3 11.2c0 2.4 1.1 4.6 2.9 6.1L5 21l4.1-1.8c.9.2 1.9.4 2.9.4 5.1 0 9-3.6 9-8.2S17.1 3 12 3z"/></svg>
+        WhatsApp Teck Meng
+      </a>
+      <p class="c-num"><a href="tel:+60127763898">012-776 3898</a> · You send the message yourself after tapping</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>This page is for education only and is not investment, tax or financial advice. Results are simple estimates based on assumptions; returns are not guaranteed. Investing carries risk and you may lose capital. Read the Product Disclosure Sheet (PDS) before investing.</p>
+  </div>
+</footer>
+
+<script src="site.js?v=20261211b"></script>
+<script>
+{
+  const KEY = "iwm-baby-fund";
+  const $ = (id) => document.getElementById(id);
+  const val = (id) => Number($(id).value.replace(/[^\d.]/g, "")) || 0;
+  const rm = (n) => "RM" + Math.round(n).toLocaleString("en-MY");
+  // round figure in words
+  const wan = (n) => n >= 1e6 ? "About RM" + (n / 1e6).toFixed(2) + " million" : n >= 10000 ? "About RM" + Math.round(n / 1000) + "k" : "About " + rm(n);
+  const fields = [...document.querySelectorAll("[data-f]")];
+  let ret = 8;
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (s) { ret = s.ret; for (const i of fields) if (s.f[i.id] != null) i.value = s.f[i.id]; }
+  } catch {}
+
+  // 返回 0 岁到最后一岁，每个生日时的本金和总额
+  function simulate(age1, age2, fixed) {
+    const i = Math.pow(1 + ret / 100, 1 / 12) - 1;
+    let total = val("birth"), cap = val("birth");
+    const list = [{ age: 0, total, cap }];
+    for (let y = 1; y <= age2; y++) {
+      const early = y <= age1, m = fixed ?? val(early ? "monthly" : "monthly2");
+      for (let k = 0; k < 12; k++) { total = total * (1 + i) + m; cap += m; }
+      if (early) { const gift = val("bday") + val("cny"); total += gift; cap += gift; }
+      list.push({ age: y, total, cap });
+    }
+    return list;
+  }
+
+  const run = () => {
+    const age1 = Math.floor(val("age1")), age2 = Math.floor(val("age2"));
+    const ok = age1 >= 1 && age2 >= age1 && age2 <= 80;
+    $("out").hidden = !ok; $("warn").hidden = ok;
+    if (!ok) { $("t1").textContent = "Please check the ages"; $("warn").textContent = "“Save until age” must be at least 1, and “Then look at age” can’t be lower, up to 80."; return; }
+
+    const list = simulate(age1, age2), a = list[age1], b = list[age2];
+    $("t1").textContent = "Roughly how much at age " + age1 + "?";
+    $("bigLabel").textContent = ret ? "At an assumed " + ret + "% a year, about this at age " + age1 : "With no returns, at age " + age1;
+    $("total1").textContent = rm(a.total);
+    $("bigNote").textContent = wan(a.total);
+    $("cap1").textContent = rm(a.cap);
+    $("capNote").textContent = "Birth gift " + rm(val("birth")) + " + birthdays " + rm(val("bday") * age1) + " + red packets " + rm(val("cny") * age1) + " + monthly " + rm(val("monthly") * 12 * age1);
+    $("gain1").textContent = rm(a.total - a.cap);
+    $("gainNote").textContent = ret ? "What the money grew by itself." : "Pick a return rate to see it.";
+    $("t2L").textContent = "Carry on to age " + age2;
+    $("total2").textContent = rm(b.total);
+    $("note2").textContent = wan(b.total) + ". " + rm(val("monthly2")) + " a month after " + age1 + ", " + rm(b.cap) + " put in altogether.";
+
+    // 100万：几岁到、40 岁（所填年纪）到要每月存多少
+    const GOAL = 1000000;
+    $("hm").textContent = val("monthly").toLocaleString("en-MY");
+    const hit = simulate(age1, 100).find((p) => p.total >= GOAL);
+    $("when").textContent = hit ? "At this pace, around age " + hit.age : "At this pace, not reached by age 100";
+    $("pfill").style.width = Math.min(100, b.total / GOAL * 100) + "%";
+    $("pct").textContent = b.total >= GOAL ? "At age " + age2 + ": past RM1 million" : "At age " + age2 + ": " + Math.floor(b.total / GOAL * 100) + "% of RM1 million";
+    // 总额随每月存款直线增加，算两个点就能倒推
+    const f0 = simulate(age1, age2, 0)[age2].total, f1 = simulate(age1, age2, 1)[age2].total;
+    const need = Math.max(0, Math.ceil((GOAL - f0) / (f1 - f0)));
+    $("need").textContent = need
+      ? "To reach RM1 million by " + age2 + ": save about " + rm(need) + " a month from birth to " + age2 + " (birthdays and red packets unchanged)."
+      : "Gifts, birthdays and red packets alone pass RM1 million by " + age2 + ".";
+
+    const max = Math.max(1, ...list.map((p) => p.total));
+    $("bars").innerHTML = list.map((p) =>
+      `<div class="bar${p.age === age1 ? " at" : ""}" title="Age ${p.age}: ${rm(p.total)}"><i style="height:${(p.total - p.cap) / max * 100}%"></i><u style="height:${p.cap / max * 100}%"></u></div>`).join("");
+    $("axisEnd").textContent = "Age " + age2;
+    const ages = [...new Set([5, 10, age1, 25, 30, age2])].filter((x) => x <= age2).sort((x, y) => x - y);
+    $("rows").innerHTML = ages.map((x) => { const p = list[x]; return `<tr><td>${x}</td><td>${rm(p.cap)}</td><td>${rm(p.total - p.cap)}</td><td><b>${rm(p.total)}</b></td></tr>`; }).join("");
+  };
+
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ ret, f: Object.fromEntries(fields.map((i) => [i.id, i.value])) })); } catch {} };
+  const btns = [...document.querySelector("[data-seg]").children];
+  const mark = () => btns.forEach((b) => b.setAttribute("aria-pressed", Number(b.dataset.v) === ret));
+  btns.forEach((b) => b.addEventListener("click", () => { ret = Number(b.dataset.v); mark(); run(); save(); }));
+  for (const i of fields) {
+    i.addEventListener("input", () => { run(); save(); });
+    i.addEventListener("focus", () => i.select());
+  }
+  mark(); run();
+}
+</script>
+</body>
+</html>
