@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<title>购买力计算器 · Invest with Meng</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="钱没有少，为什么不够用？算算你的钱几年后购买力减一半。">
+<meta property="og:title" content="购买力计算器">
+<meta property="og:description" content="填金额和物价涨幅，马上看到钱缩水多少。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;700;800;900&family=Noto+Sans+SC:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="style.css?v=20261216">
+<style>
+.form{background:var(--solid);color:var(--on-solid);border-radius:18px;padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form .full{grid-column:1/-1}
+.form small{display:block;font-size:14px;font-weight:700;margin-bottom:6px;line-height:1.4}
+.money{display:flex;align-items:center;gap:8px;background:var(--paper);color:var(--ink);border-radius:12px;padding:2px 14px}
+.money span{font-weight:900;color:var(--teal)}
+.money input{flex:1;border:0;background:transparent;color:var(--ink);font:900 20px/1.3 "Libre Franklin",system-ui,sans-serif;padding:10px 0;width:100%}
+.money input:focus{outline:none}
+.money:focus-within{outline:3px solid var(--on-solid);outline-offset:2px}
+.fine{font-size:13px;opacity:.85;margin:0}
+.progress{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:15px;color:var(--muted)}
+.progress .track{flex:1;height:10px;border-radius:6px;background:var(--line);overflow:hidden}
+.progress .fill{height:100%;width:0;background:var(--teal);border-radius:6px;transition:width .25s}
+.progress b{color:var(--ink);font-variant-numeric:tabular-nums}
+.stepcard{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:18px}
+.stepcard header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.stepcard .n{width:40px;height:40px;border-radius:50%;background:var(--solid);color:var(--on-solid);display:grid;place-items:center;font-weight:900;font-size:19px;flex:none}
+.stepcard h2{margin:0;font-size:22px}
+.stepcard p{margin:0 0 14px;font-size:16px}
+.amts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:6px}
+.amt{background:var(--bg);border-radius:12px;padding:12px 16px}
+.amt span{display:block;color:var(--muted);font-size:14px}
+.amt b{font:900 clamp(24px,6vw,30px)/1.25 "Libre Franklin",system-ui,sans-serif;color:var(--claret);font-variant-numeric:tabular-nums}
+.amt.one{grid-column:1/-1}
+.ticks{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.ticks label{display:flex;align-items:flex-start;gap:12px;cursor:pointer;padding:10px 12px;border-radius:10px;border:1px solid var(--line);font-weight:700;font-size:16px;line-height:1.45}
+.ticks input{appearance:none;flex:none;width:24px;height:24px;margin:0;border:2.5px solid var(--teal);border-radius:6px;background:var(--paper);display:grid;place-items:center;cursor:pointer}
+.ticks input::after{content:"";width:12px;height:7px;border:solid var(--on-solid);border-width:0 0 3px 3px;transform:rotate(-45deg) translate(1px,-1px);opacity:0}
+.ticks input:checked{background:var(--teal);border-color:var(--teal)}
+.ticks input:checked::after{opacity:1}
+.ticks label:has(input:checked){background:var(--teal-bg);border-color:var(--teal-bg)}
+.stepcard .note{font-size:14px;margin:12px 0 0;padding:10px 14px}
+@media(max-width:480px){.form{grid-template-columns:1fr}.amts{grid-template-columns:1fr}}
+@media print{.site-head,.contact-band{display:none}.stepcard{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="index.html"><img class="mark" src="avatar.jpg" alt=""><span><b>Invest with Meng</b><small>Teck Meng · 陪你聊理财</small></span></a>
+    <nav class="nav" aria-label="主要页面"><a class="lang" href="en/purchasing-power.html" lang="en" hreflang="en">EN</a><a href="index.html">首页</a></nav>
+    <a class="head-wa" data-wa="你好 Teck Meng，我用了购买力计算器，想请你帮我看看。" aria-label="WhatsApp Teck Meng">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.9 3 3 6.6 3 11.2c0 2.4 1.1 4.6 2.9 6.1L5 21l4.1-1.8c.9.2 1.9.4 2.9.4 5.1 0 9-3.6 9-8.2S17.1 3 12 3z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <header class="band page-hero">
+    <div>
+      <span class="tag">购买力计算器</span>
+      <h1>钱没有少，<br>为什么<span class="key">不够用？</span></h1>
+      <p class="lede">户口的数字没变，能买的东西却变少了。填 3 个数字，看看你的钱以后值多少。</p>
+    </div>
+
+    <form class="form" onsubmit="return false">
+      <label class="full"><small>放着不动的钱</small><span class="money"><span>RM</span><input id="amt" data-f inputmode="numeric" autocomplete="off" value="100,000"></span></label>
+      <label><small>假设物价每年涨（%）</small><span class="money"><input id="rate" data-f inputmode="decimal" autocomplete="off" value="3"></span></label>
+      <label><small>看几年后</small><span class="money"><input id="yrs" data-f inputmode="numeric" autocomplete="off" value="24"></span></label>
+      <p class="fine full">已经填好一个例子，换成你的数字就好。数字只留在你自己的手机 / 电脑。</p>
+    </form>
+  </header>
+
+  <section class="band" aria-live="polite">
+
+    <article class="stepcard">
+      <header><span class="n">1</span><h2 id="h1"></h2></header>
+      <div class="amts">
+        <div class="amt"><span>户口里的数字</span><b id="same"></b></div>
+        <div class="amt"><span>只能买到今天这么多的东西</span><b id="worth"></b></div>
+        <div class="amt one"><span>今天 RM10 的经济饭，到时大约要</span><b id="meal"></b></div>
+      </div>
+    </article>
+
+    <article class="stepcard">
+      <header><span class="n">2</span><h2>几年后购买力减一半？</h2></header>
+      <div class="amts"><div class="amt one"><span id="ruleL"></span><b id="half"></b></div></div>
+      <p class="note">72 法则：72 ÷ 每年涨幅 ≈ 几年后价钱翻一倍。这是估算。</p>
+    </article>
+
+    <article class="stepcard">
+      <header><span class="n">3</span><h2>钱分两份</h2></header>
+      <ul class="ticks" style="margin-top:0">
+        <li><label><input type="checkbox" data-k="1a">备用金和一两年内要用的钱：安全、随时拿得到，跑不赢通胀没关系</label></li>
+        <li><label><input type="checkbox" data-k="1b">很多年都不会用的钱：才考虑怎样追上通胀</label></li>
+      </ul>
+      <p class="note">回酬高，风险也高。投资会起也会跌，可能亏损本金。</p>
+    </article>
+
+  </section>
+</div>
+
+<section class="band contact-band">
+  <div class="wrap">
+    <div class="contact">
+      <div class="c-top"><img src="avatar.jpg" alt="Teck Meng"><div><b>Teck Meng · Invest with Meng</b><span>Unit Trust Consultant 信托基金顾问</span></div></div>
+      <p class="say">不知道哪些钱可以放长期？发个信息，我陪你一起看。</p>
+      <a class="btn btn-wa" data-wa="你好 Teck Meng，我用了购买力计算器，想请你帮我看看。">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.9 3 3 6.6 3 11.2c0 2.4 1.1 4.6 2.9 6.1L5 21l4.1-1.8c.9.2 1.9.4 2.9.4 5.1 0 9-3.6 9-8.2S17.1 3 12 3z"/></svg>
+        WhatsApp 联系 Teck Meng
+      </a>
+      <p class="c-num"><a href="tel:+60127763898">012-776 3898</a> · 点击后可自行发送讯息</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>本页内容仅供教育参考，不构成投资、税务或财务建议。物价涨幅是假设，计算结果只是估算。投资有风险，可能亏损本金，投资前请阅读相关产品披露文件（PDS）。</p>
+  </div>
+</footer>
+
+<script src="site.js?v=20261211b"></script>
+<script>
+{
+  const KEY = "iwm-power";
+  const $ = (id) => document.getElementById(id);
+  const val = (id) => Math.max(0, Number($(id).value.replace(/[^\d.]/g, "")) || 0);
+  const rm = (n) => "RM" + Math.round(n).toLocaleString("en-MY");
+  const fields = [...document.querySelectorAll("[data-f]")];
+  const ticks = [...document.querySelectorAll("[data-k]")];
+  let st = null;
+  try { st = JSON.parse(localStorage.getItem(KEY) || "null"); } catch {}
+  if (st) {
+    for (const i of fields) if (st.f && st.f[i.id] != null) i.value = st.f[i.id];
+    for (const t of ticks) t.checked = !!(st.t && st.t[t.dataset.k]);
+  }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ f: Object.fromEntries(fields.map((i) => [i.id, i.value])), t: Object.fromEntries(ticks.map((t) => [t.dataset.k, t.checked])) })); } catch {} };
+
+  const run = () => {
+    const amt = val("amt"), r = val("rate"), y = val("yrs");
+    const f = Math.pow(1 + r / 100, y);
+    $("h1").textContent = y + " 年后，你的钱值多少";
+    $("same").textContent = rm(amt);
+    $("worth").textContent = rm(amt / f);
+    $("meal").textContent = "RM" + (10 * f).toFixed(2);
+    $("ruleL").textContent = r > 0 ? "按 72 法则：72 ÷ " + r : "物价不涨，购买力不会减";
+    $("half").textContent = r > 0 ? "大约 " + Math.round(72 / r) + " 年" : "—";
+  };
+  for (const i of fields) {
+    i.addEventListener("input", () => { run(); save(); });
+    i.addEventListener("focus", () => i.select());
+  }
+  for (const t of ticks) t.addEventListener("change", save);
+  run();
+}
+</script>
+</body>
+</html>

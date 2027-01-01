@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Purchasing Power Calculator · Invest with Meng</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Your money hasn’t shrunk, so why isn’t it enough? See when its buying power halves.">
+<meta property="og:title" content="Purchasing Power Calculator">
+<meta property="og:description" content="Enter an amount and a price rise to see how much your money shrinks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;700;800;900&family=Noto+Sans+SC:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="../style.css?v=20261216">
+<style>
+.form{background:var(--solid);color:var(--on-solid);border-radius:18px;padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form .full{grid-column:1/-1}
+.form small{display:block;font-size:14px;font-weight:700;margin-bottom:6px;line-height:1.4}
+.money{display:flex;align-items:center;gap:8px;background:var(--paper);color:var(--ink);border-radius:12px;padding:2px 14px}
+.money span{font-weight:900;color:var(--teal)}
+.money input{flex:1;border:0;background:transparent;color:var(--ink);font:900 20px/1.3 "Libre Franklin",system-ui,sans-serif;padding:10px 0;width:100%}
+.money input:focus{outline:none}
+.money:focus-within{outline:3px solid var(--on-solid);outline-offset:2px}
+.fine{font-size:13px;opacity:.85;margin:0}
+.progress{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:15px;color:var(--muted)}
+.progress .track{flex:1;height:10px;border-radius:6px;background:var(--line);overflow:hidden}
+.progress .fill{height:100%;width:0;background:var(--teal);border-radius:6px;transition:width .25s}
+.progress b{color:var(--ink);font-variant-numeric:tabular-nums}
+.stepcard{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:18px}
+.stepcard header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.stepcard .n{width:40px;height:40px;border-radius:50%;background:var(--solid);color:var(--on-solid);display:grid;place-items:center;font-weight:900;font-size:19px;flex:none}
+.stepcard h2{margin:0;font-size:22px}
+.stepcard p{margin:0 0 14px;font-size:16px}
+.amts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:6px}
+.amt{background:var(--bg);border-radius:12px;padding:12px 16px}
+.amt span{display:block;color:var(--muted);font-size:14px}
+.amt b{font:900 clamp(24px,6vw,30px)/1.25 "Libre Franklin",system-ui,sans-serif;color:var(--claret);font-variant-numeric:tabular-nums}
+.amt.one{grid-column:1/-1}
+.ticks{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.ticks label{display:flex;align-items:flex-start;gap:12px;cursor:pointer;padding:10px 12px;border-radius:10px;border:1px solid var(--line);font-weight:700;font-size:16px;line-height:1.45}
+.ticks input{appearance:none;flex:none;width:24px;height:24px;margin:0;border:2.5px solid var(--teal);border-radius:6px;background:var(--paper);display:grid;place-items:center;cursor:pointer}
+.ticks input::after{content:"";width:12px;height:7px;border:solid var(--on-solid);border-width:0 0 3px 3px;transform:rotate(-45deg) translate(1px,-1px);opacity:0}
+.ticks input:checked{background:var(--teal);border-color:var(--teal)}
+.ticks input:checked::after{opacity:1}
+.ticks label:has(input:checked){background:var(--teal-bg);border-color:var(--teal-bg)}
+.stepcard .note{font-size:14px;margin:12px 0 0;padding:10px 14px}
+@media(max-width:480px){.form{grid-template-columns:1fr}.amts{grid-template-columns:1fr}}
+@media print{.site-head,.contact-band{display:none}.stepcard{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="index.html"><img class="mark" src="../avatar.jpg" alt=""><span><b>Invest with Meng</b><small>Teck Meng · Let’s talk money</small></span></a>
+    <nav class="nav" aria-label="Main pages"><a class="lang" href="../purchasing-power.html" lang="zh-Hans" hreflang="zh-Hans">中文</a><a href="index.html">Home</a></nav>
+    <a class="head-wa" data-wa="Hi Teck Meng, I used the purchasing power calculator and would like you to take a look." aria-label="WhatsApp Teck Meng">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.9 3 3 6.6 3 11.2c0 2.4 1.1 4.6 2.9 6.1L5 21l4.1-1.8c.9.2 1.9.4 2.9.4 5.1 0 9-3.6 9-8.2S17.1 3 12 3z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <header class="band page-hero">
+    <div>
+      <span class="tag">Purchasing Power</span>
+      <h1>Same money,<br>why is it <span class="key">not enough?</span></h1>
+      <p class="lede">The number in your account stays the same, but it buys less. Fill in 3 numbers to see what your money will be worth.</p>
+    </div>
+
+    <form class="form" onsubmit="return false">
+      <label class="full"><small>Money left sitting</small><span class="money"><span>RM</span><input id="amt" data-f inputmode="numeric" autocomplete="off" value="100,000"></span></label>
+      <label><small>Assumed yearly price rise (%)</small><span class="money"><input id="rate" data-f inputmode="decimal" autocomplete="off" value="3"></span></label>
+      <label><small>Years from now</small><span class="money"><input id="yrs" data-f inputmode="numeric" autocomplete="off" value="24"></span></label>
+      <p class="fine full">An example is filled in; replace it with your numbers. They stay on your own phone / computer.</p>
+    </form>
+  </header>
+
+  <section class="band" aria-live="polite">
+
+    <article class="stepcard">
+      <header><span class="n">1</span><h2 id="h1"></h2></header>
+      <div class="amts">
+        <div class="amt"><span>Number in your account</span><b id="same"></b></div>
+        <div class="amt"><span>Only buys this much in today’s terms</span><b id="worth"></b></div>
+        <div class="amt one"><span>A RM10 economy rice today will cost about</span><b id="meal"></b></div>
+      </div>
+    </article>
+
+    <article class="stepcard">
+      <header><span class="n">2</span><h2>When does buying power halve?</h2></header>
+      <div class="amts"><div class="amt one"><span id="ruleL"></span><b id="half"></b></div></div>
+      <p class="note">Rule of 72: 72 ÷ yearly rise ≈ years until prices double. This is an estimate.</p>
+    </article>
+
+    <article class="stepcard">
+      <header><span class="n">3</span><h2>Split your money in two</h2></header>
+      <ul class="ticks" style="margin-top:0">
+        <li><label><input type="checkbox" data-k="1a">Emergency money and money needed within a year or two: keep it safe and accessible, even if it lags inflation</label></li>
+        <li><label><input type="checkbox" data-k="1b">Money you won’t need for many years: only then think about keeping up with inflation</label></li>
+      </ul>
+      <p class="note">Higher returns come with higher risk. Investments go up and down and you may lose capital.</p>
+    </article>
+
+  </section>
+</div>
+
+<section class="band contact-band">
+  <div class="wrap">
+    <div class="contact">
+      <div class="c-top"><img src="../avatar.jpg" alt="Teck Meng"><div><b>Teck Meng · Invest with Meng</b><span>Unit Trust Consultant</span></div></div>
+      <p class="say">Not sure which money can go long term? Send a message and we’ll look together.</p>
+      <a class="btn btn-wa" data-wa="Hi Teck Meng, I used the purchasing power calculator and would like you to take a look.">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.9 3 3 6.6 3 11.2c0 2.4 1.1 4.6 2.9 6.1L5 21l4.1-1.8c.9.2 1.9.4 2.9.4 5.1 0 9-3.6 9-8.2S17.1 3 12 3z"/></svg>
+        WhatsApp Teck Meng
+      </a>
+      <p class="c-num"><a href="tel:+60127763898">012-776 3898</a> · You send the message yourself after tapping</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>This page is for education only and is not investment, tax or financial advice. The price rise is an assumption and results are estimates. Investing carries risk and you may lose capital. Read the Product Disclosure Sheet (PDS) before investing.</p>
+  </div>
+</footer>
+
+<script src="site.js?v=20261211b"></script>
+<script>
+{
+  const KEY = "iwm-power";
+  const $ = (id) => document.getElementById(id);
+  const val = (id) => Math.max(0, Number($(id).value.replace(/[^\d.]/g, "")) || 0);
+  const rm = (n) => "RM" + Math.round(n).toLocaleString("en-MY");
+  const fields = [...document.querySelectorAll("[data-f]")];
+  const ticks = [...document.querySelectorAll("[data-k]")];
+  let st = null;
+  try { st = JSON.parse(localStorage.getItem(KEY) || "null"); } catch {}
+  if (st) {
+    for (const i of fields) if (st.f && st.f[i.id] != null) i.value = st.f[i.id];
+    for (const t of ticks) t.checked = !!(st.t && st.t[t.dataset.k]);
+  }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ f: Object.fromEntries(fields.map((i) => [i.id, i.value])), t: Object.fromEntries(ticks.map((t) => [t.dataset.k, t.checked])) })); } catch {} };
+
+  const run = () => {
+    const amt = val("amt"), r = val("rate"), y = val("yrs");
+    const f = Math.pow(1 + r / 100, y);
+    $("h1").textContent = "What your money is worth in " + y + (y === 1 ? " year" : " years");
+    $("same").textContent = rm(amt);
+    $("worth").textContent = rm(amt / f);
+    $("meal").textContent = "RM" + (10 * f).toFixed(2);
+    $("ruleL").textContent = r > 0 ? "Rule of 72: 72 ÷ " + r : "If prices don’t rise, buying power stays the same";
+    $("half").textContent = r > 0 ? "About " + Math.round(72 / r) + " years" : "—";
+  };
+  for (const i of fields) {
+    i.addEventListener("input", () => { run(); save(); });
+    i.addEventListener("focus", () => i.select());
+  }
+  for (const t of ticks) t.addEventListener("change", save);
+  run();
+}
+</script>
+</body>
+</html>
